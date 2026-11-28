@@ -1,0 +1,14 @@
+{
+    "config_name": "rrf_20",
+    "rrf_k": 20,
+    "max_chunks": 3,
+    "new_bonus": 0.08,
+    "repeat_penalty": 0.03,
+    "top_k": 5,
+    "candidate_k": 15,
+    "query_decomposition": true,
+    "diversity_reranking": true,
+    "multi_document_overrides": [
+        "X-12"
+    ]
+}

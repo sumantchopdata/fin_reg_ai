@@ -1,0 +1,5 @@
+strategy,strategy_name,answerable_questions,full_coverage,full_coverage_pct,partial_coverage,partial_coverage_pct,avg_keyword_coverage_pct,single_full,single_total,single_full_pct,cross_full,cross_total,cross_full_pct
+A,RRF only,65,58,89.23076923076924,64,98.46153846153847,78.02564102564102,53,54,98.14814814814815,5,11,45.45454545454545
+B,RRF + diversity,65,63,96.92307692307692,65,100.0,79.64102564102564,54,54,100.0,9,11,81.81818181818183
+C,RRF + decomposition,65,61,93.84615384615384,65,100.0,79.05128205128204,54,54,100.0,7,11,63.63636363636363
+D,RRF + decomposition + diversity,65,64,98.46153846153847,65,100.0,79.51282051282051,54,54,100.0,10,11,90.9090909090909

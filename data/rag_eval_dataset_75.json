@@ -1,0 +1,2111 @@
+[
+  {
+    "id": "S-01",
+    "question": "we just got internal model permission for the first time. how long do we have to get compliant with SS1/23 and does the PRA make it a condition of the approval?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "A firm that first receives permission to use an internal model for regulatory capital has 12 months from the grant of that permission to comply with the SS1/23 expectations. The expectations are explicitly not conditions for internal model approval.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "1. Introduction – Implementation and self-assessments, para 1.9",
+        "page": "PDF p.4 (printed p.2)",
+        "supporting_point": "Expectations are not conditions for internal model approval; firms first receiving permission have 12 months from the grant to comply."
+      }
+    ],
+    "evidence_keywords": [
+      "12 months",
+      "first receive permission",
+      "not conditions for internal model approval"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-02",
+    "question": "What categories of information should a firm-wide model inventory capture under SS1/23, and which models must it cover?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "The inventory should be a complete and accurate set of information for all models implemented for use, under development for implementation, or decommissioned, and a firm-wide inventory should be kept even if business lines hold their own. It should capture: purpose and use (including intended versus actual use and operating boundaries); assumptions and limitations; findings from validation; and governance details such as the individuals responsible for validation and the dates and frequency of validation.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 1.2 Model inventory (a)-(c)",
+        "page": "PDF pp.11-12 (printed pp.9-10)",
+        "supporting_point": "Inventory covers models in use, under development and decommissioned; firm-wide inventory; four information categories (purpose/use, assumptions/limitations, validation findings, governance details)."
+      }
+    ],
+    "evidence_keywords": [
+      "model inventory",
+      "decommissioned",
+      "operating boundaries",
+      "validation findings",
+      "governance details"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-03",
+    "question": "How is model tiering suppose to work in SS1/23? What do we need to look at for materiality versus complexity, and does anyone check the tiering itself?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Firms need a consistent firm-wide approach giving each model a risk-based materiality and complexity rating. Materiality considers quantitative size measures (e.g. exposure, book or market value, number of customers) and qualitative factors (purpose, importance to business decisions, potential impact on solvency and financial performance). Complexity considers risk factors in each part of the modelling process (input data nature and quality, methodology and assumptions, implementation, frequency/extent of use) and, where needed, alternative/unstructured data and interpretability, explainability, transparency and potential designer or data bias. The tiering approach should be periodically validated or critically reviewed, and each model's tier independently reassessed during validation and revalidation.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 1.3 Model tiering (a)-(e)",
+        "page": "PDF pp.12-13 (printed pp.10-11)",
+        "supporting_point": "Materiality (quantitative + qualitative), complexity factors, periodic validation of the tiering approach and independent reassessment of individual tiers."
+      }
+    ],
+    "evidence_keywords": [
+      "model tiering",
+      "materiality",
+      "complexity",
+      "interpretability",
+      "independently reassessed"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-04",
+    "question": "Which measures should the board's model risk appetite include according to SS1/23?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The board should set a model risk appetite articulating the level and types of model risk the firm will accept, proportionate to the models used. It should include measures for: (i) effectiveness of the design and operation of the MRM framework; (ii) identifying models and approving their use for decision making; (iii) limits on model use, exceptions and overall compliance; (iv) thresholds for acceptable model performance and tolerance for errors; and (v) effectiveness of use of model risk mitigants and oversight of expert judgement.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 2.1 Board of directors' responsibilities (c)",
+        "page": "PDF p.14 (printed p.12)",
+        "supporting_point": "Lists the five measures (i)-(v) the model risk appetite should include."
+      }
+    ],
+    "evidence_keywords": [
+      "model risk appetite",
+      "board",
+      "thresholds for acceptable model performance",
+      "tolerance for errors",
+      "expert judgement"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-05",
+    "question": "SS1/23 - what's the difference between what a model owner and a model user are accountable for?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Model owners are accountable for monitoring performance against the board-approved risk appetite for acceptable performance; for the model being in the correct tier and having had validation appropriate to that tier (and supplying the information validation needs); and for the model being recorded accurately in the inventory. Model users are accountable for ensuring use is consistent with the intended purpose and that known model limitations are taken into account when using the output. Owners and users should be documented for all models.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 2.4 Roles and responsibilities (c)-(d)",
+        "page": "PDF pp.18-19 (printed pp.16-17)",
+        "supporting_point": "Owner accountabilities (i)-(iii) and user accountabilities (i)-(ii)."
+      }
+    ],
+    "evidence_keywords": [
+      "model owner",
+      "model user",
+      "intended purpose",
+      "known model limitations",
+      "inventory"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-06",
+    "question": "Our retail scorecard re-estimates its own parameters every month with no manual step. Does SS1/23 expect any development-style testing when a model like that changes over time, and what should the testing compare?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "Yes. Model development testing is also expected for material model changes, including material changes over time in dynamic models, i.e. models that adapt, recalibrate or change autonomously (including where parameters or hyperparameters are recalculated automatically). The testing should compare model output before the change with output after the change against actual observations and outcomes, i.e. a parallel outcomes analysis.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 3.3 Model development testing (c) and footnote 19",
+        "page": "PDF p.23 (printed p.21)",
+        "supporting_point": "Testing required for material changes including in dynamic models; parallel outcomes analysis; footnote 19 covers automatically recalculated parameters/hyperparameters."
+      }
+    ],
+    "evidence_keywords": [
+      "dynamic models",
+      "parallel outcomes analysis",
+      "material model changes",
+      "hyperparameters"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-07",
+    "question": "if we put an adjustment on a feeder model's output that goes into another model, whats the extra step SS1/23 wants?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "The impact of the adjustment on the related models must also be assessed, and the relevant model owners and users must be made aware of the potential impact. Where the adjustment is material, it should be subject to the independent validation process of both models (the feeder and the downstream/related model).",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 3.4 Model adjustments and expert judgement (d)",
+        "page": "PDF p.24 (printed p.22)",
+        "supporting_point": "Adjustments to a feeder model or sub-model: assess impact on related models, inform owners/users, independent validation of both models where material."
+      }
+    ],
+    "evidence_keywords": [
+      "feeder model",
+      "adjustment",
+      "related models",
+      "independent validation of both models"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-08",
+    "question": "SS1/23: report on MRM effectiveness for financial reporting models - who gets it and how often?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "A report on the effectiveness of MRM for financial reporting should be available to the firm's audit committee on a regular basis and at least annually. It should also be available on a timely basis to inform the external auditor's assessment of, and response to, the risk of material misstatement in the statutory audit.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "3. Overview of the principles – Financial reporting and external auditors, paras 3.7-3.8",
+        "page": "PDF p.10 (printed p.8)",
+        "supporting_point": "Report to audit committee at least annually and timely for external auditor."
+      }
+    ],
+    "evidence_keywords": [
+      "financial reporting",
+      "audit committee",
+      "at least annually",
+      "external auditor",
+      "material misstatement"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-09",
+    "question": "How does SS1/23 define a model 'exception' for material models, and what conditions apply to exceptions to model use?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Exceptions are defined (footnote 23) as using a model that is not approved or not validated, using it outside its intended purpose, continuing to use a model with persistent breaches of performance metrics, or back-testing that suggests results are inconsistent with actual outcomes. For material models firms should formulate allowed exceptions and approved escalation procedures. Exceptions for model use should be temporary, subject to PMAs and reported to and supported by stakeholders and senior management; for performance exceptions, firms need a maximum tolerance and appropriate controls and mitigants once defined triggers or thresholds are breached.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 5.3 Exceptions and escalations (a) and footnote 23",
+        "page": "PDF p.31 (printed p.29)",
+        "supporting_point": "Definition of exceptions; temporary use exceptions subject to PMAs; tolerance and controls for performance exceptions; escalation to key stakeholders."
+      }
+    ],
+    "evidence_keywords": [
+      "exceptions",
+      "temporary",
+      "post-model adjustments",
+      "maximum tolerance",
+      "escalation"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-10",
+    "question": "We're a UK subsidiary and want to rely on our parent group's validation of a model they built. What do we have to show to do that under SS1/23?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "PRA SS1/23"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "A subsidiary can leverage the parent group's validation if it can: (i) demonstrate the parent has an MRM framework and model development and validation standards in line with SS1/23; (ii) verify the relevance of the data and assumptions for the subsidiary's intended application; and (iii) ensure the intensity and rigour of validation is adequate for the model tier determined relative to the subsidiary's standalone risk profile. Footnote 15 notes that a model's materiality for the group may differ from its materiality for the subsidiary.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 2.6 Use of externally developed models, third-party vendor products (c) and footnotes 14-15",
+        "page": "PDF p.20 (printed p.18)",
+        "supporting_point": "Three conditions for relying on parent-group validation; materiality assessed standalone."
+      }
+    ],
+    "evidence_keywords": [
+      "subsidiary",
+      "parent-group",
+      "standalone",
+      "tier classification",
+      "relevance of data and assumptions"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-11",
+    "question": "SR 11-7 - what are the three components of a model, and must outputs be quantitative?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "A model consists of an information input component (assumptions and data), a processing component that transforms inputs into estimates, and a reporting component that translates the estimates into useful business information. The definition covers approaches whose inputs are qualitative or expert-judgment based, provided the output is quantitative; more qualitative approaches outside the definition should still be subject to a rigorous control process.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "III. Overview of Model Risk Management (definition of model) and footnote 3",
+        "page": "p.3 (PDF page = printed page)",
+        "supporting_point": "Three components; qualitative/expert inputs allowed if output quantitative; footnote 3 on qualitative approaches."
+      }
+    ],
+    "evidence_keywords": [
+      "model definition",
+      "input component",
+      "processing component",
+      "reporting component",
+      "quantitative"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-12",
+    "question": "What makes 'effective challenge' actually effective in SR 11-7? I keep hearing incentives and competence, is there a third thing?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "Effective challenge is critical analysis by objective, informed parties who can identify model limitations and assumptions and produce appropriate changes. It depends on a combination of incentives, competence and influence. Influence comes from explicit authority, stature within the organisation, and commitment and support from higher levels of management.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "III. Overview of Model Risk Management – effective challenge",
+        "page": "p.4 (PDF page = printed page)",
+        "supporting_point": "Effective challenge depends on incentives, competence and influence; influence explained."
+      }
+    ],
+    "evidence_keywords": [
+      "effective challenge",
+      "incentives",
+      "competence",
+      "influence",
+      "stature"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-13",
+    "question": "why doesnt SR 11-7 just rely on model users to challenge the models? whats wrong with user feedback",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "User feedback is valuable and can prompt developers to justify assumptions, but SR 11-7 says user challenge can be weak where the model does not materially affect users' results, where changes are seen as adverse to the business line, or where change is costly or difficult. It also tends to be incomplete, focusing on aspects tied to the user's measured performance or compensation, and asymmetric, since users rarely challenge favourable outcomes (and may wrongly infer low model risk from favourable results). Banks should therefore evaluate users' motivation and also seek input from sources independent of the business line.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "IV. Model Development, Implementation, and Use – Model Use",
+        "page": "p.7 (PDF page = printed page)",
+        "supporting_point": "Reasons user challenge may be weak, non-comprehensive and asymmetric; need for independent input."
+      }
+    ],
+    "evidence_keywords": [
+      "model users",
+      "challenge",
+      "asymmetric",
+      "compensation",
+      "independent of the line of business"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-14",
+    "question": "SR 11-7 - risks of relying on conservatism to cover model uncertainty?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "SR 11-7 treats conservatism as prudent but cautions that its effect in complex models may not be obvious or intuitive: an extreme point on a modelled distribution may not be conservative if the distribution was misspecified, and initially conservative assumptions may stop being conservative over time. Banks should justify claims of conservatism with a definition and measurement communicated to users (sensitivity analysis or stress testing can help). Conservatism can also discourage model improvement, and excessive conservatism can lead users to discount model outputs.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "IV. Model Development, Implementation, and Use – model uncertainty and conservatism",
+        "page": "p.8 (PDF page = printed page)",
+        "supporting_point": "Cautions on conservative adjustments; need for definition and measurement; impediment to improvement."
+      }
+    ],
+    "evidence_keywords": [
+      "conservatism",
+      "misspecified",
+      "extreme point",
+      "sensitivity analysis",
+      "discount model outputs"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-15",
+    "question": "SR 11-7 says holdout results are not a substitute for back-testing, and also says for models with long horizons back-testing alone isnt enough. How do these two points fit together in practice?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "Back-testing compares actual outcomes with forecasts over a sample period not used in development, at an observation frequency matching the forecast horizon; in-sample fit and holdout-sample performance are important in development but are not substitutes for it. For long-horizon models, back-testing should still be done but, because data take long to accumulate, it should be supplemented by evaluation over shorter periods, namely 'early warning' metrics shortly after introduction and trend analysis of performance. These are complements, not substitutes, for longer-period back-testing, and the choice of statistical tests and interpretation should be supported and documented.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – 3. Outcomes Analysis (back-testing)",
+        "page": "pp.14-15 (PDF pages = printed pages)",
+        "supporting_point": "Back-testing definition; holdout not a substitute; long horizons need early-warning metrics and trend analysis as complements."
+      }
+    ],
+    "evidence_keywords": [
+      "back-testing",
+      "holdout sample",
+      "early warning metrics",
+      "long forecast horizons",
+      "complements"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-16",
+    "question": "Model output differs from the benchmark - does SR 11-7 say the model is wrong?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "No. Discrepancies should trigger investigation into their sources and degree and whether they fall within an expected range, and the results may suggest model revisions. But differences do not necessarily mean the model is in error, since the benchmark is itself an alternative prediction built on different data or methods. A close match is evidence in the model's favour but should be interpreted cautiously to avoid false comfort, and benchmark models and data should be rigorous, accurate and complete.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – 2. Ongoing Monitoring (benchmarking)",
+        "page": "p.13 (PDF page = printed page)",
+        "supporting_point": "Discrepancies trigger investigation; benchmark is an alternative prediction; avoid false comfort."
+      }
+    ],
+    "evidence_keywords": [
+      "benchmarking",
+      "discrepancies",
+      "alternative prediction",
+      "false degree of comfort"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-17",
+    "question": "how often does SR 11-7 want each model reviewed, and does every model need a full revalidation?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "Banks should conduct a periodic review of each model at least annually (more often if warranted) to determine whether it is working as intended and whether existing validation activities are sufficient; the result could affirm previous work, suggest updates or call for additional validation. Material model changes should also be validated. It is generally good practice for all models to undergo the full validation process at some fixed interval, including updated documentation.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – periodic review",
+        "page": "p.10 (PDF page = printed page)",
+        "supporting_point": "At least annual review; material changes validated; full validation at a fixed interval."
+      }
+    ],
+    "evidence_keywords": [
+      "periodic review",
+      "at least annually",
+      "material changes",
+      "full validation",
+      "fixed interval"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-18",
+    "question": "what exactly is internal audit supposed todo in SR 11-7, and whats the restriction if some IA people also do validation work",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Internal audit assesses the overall effectiveness of the MRM framework (not duplicating MRM activities): verifying policies and compliance, timeliness of validations, accuracy and completeness of the model inventory, limits on model use, update procedures, documentation standards, supporting systems and data reliability. It also evaluates the objectivity, competence and organisational standing of validation participants and reviews internal and external validation with the same rigour. If some internal audit staff perform certain validation activities, they should not be involved in assessing the overall MRM framework.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "VI. Governance, Policies, and Controls – Internal Audit",
+        "page": "p.19 (PDF page = printed page)",
+        "supporting_point": "Scope of internal audit work and restriction on audit staff who perform validation."
+      }
+    ],
+    "evidence_keywords": [
+      "internal audit",
+      "model inventory",
+      "objectivity",
+      "validation activities",
+      "overall effectiveness"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-19",
+    "question": "what does SR 11-7 expect if you cant complete validation before go-live because theres not enough data?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The fact that necessary validation could not be done before use (for example because of data paucity) should be documented and communicated in reports to users, senior management and other relevant parties. The uncertainty in the model's results should be mitigated through other compensating controls. This is particularly applicable to new models and to existing models used in new applications. More broadly, if significant deficiencies are found, use should not be allowed or only under very tight constraints until resolved, and the model should be rejected if the deficiencies are too severe to fix within its framework.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – validation prior to first use",
+        "page": "p.10 (PDF page = printed page)",
+        "supporting_point": "Document and communicate inability to validate; compensating controls; restrictions or rejection for significant deficiencies."
+      }
+    ],
+    "evidence_keywords": [
+      "data paucity",
+      "compensating controls",
+      "prior to first use",
+      "new models",
+      "documented and communicated"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-20",
+    "question": "SR 11-7 documentation: how detailed does it need to be and what should a validation report contain?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "SR 11-7"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "Documentation of development and validation should be detailed enough that parties unfamiliar with a model can understand how it operates, its limitations and its key assumptions; developers are responsible for thorough, up-to-date documentation, and banks should provide incentives for it. Validation reports should articulate the model aspects reviewed, highlight potential deficiencies over a range of financial and economic conditions, determine whether adjustments or compensating controls are warranted, and include a clear executive summary with the model's purpose and a synopsis of results, including major limitations and key assumptions.",
+    "evidence": [
+      {
+        "document": "SR 11-7",
+        "section": "VI. Governance, Policies, and Controls – Documentation",
+        "page": "p.21 (PDF page = printed page)",
+        "supporting_point": "Documentation standard; developer responsibility; content of validation reports."
+      }
+    ],
+    "evidence_keywords": [
+      "documentation",
+      "unfamiliar parties",
+      "validation reports",
+      "executive summary",
+      "key assumptions"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-21",
+    "question": "EBA IRB report - size and date of the survey sample?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "The survey covered 102 institutions from 22 Member States, accounting for 64% of EU institutions' total credit risk-weighted exposures. They completed the survey for 252 PD models, and 95 of them for 202 LGD models (coverage of 17% and 20% of the PD and LGD models in use). Responses reflect practices at January 2017 and only approved models are included.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "p.13 (PDF page = printed page; the contents list shows the section as p.12)",
+        "supporting_point": "Sample sizes, coverage of RWA, model counts, survey date January 2017."
+      }
+    ],
+    "evidence_keywords": [
+      "102 institutions",
+      "22 Member States",
+      "252 PD models",
+      "202 LGD models",
+      "January 2017"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-22",
+    "question": "How frequently must observed one-year default rates be evaluated under the GLs discussed in the EBA report, and what did the survey show about current practice?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "The final GLs require institutions to evaluate observed one-year default rates at least quarterly (consistent with the consultation paper proposal). The survey showed quarterly or higher frequency already applied in 45% of all PD models (52% to 84% across retail classes), so the requirement means a change in practice for around 54% of PD models.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "p.14",
+        "supporting_point": "At least quarterly evaluation; 45% already apply; ~54% of PD models need to change."
+      }
+    ],
+    "evidence_keywords": [
+      "one-year default rate",
+      "at least quarterly",
+      "45%",
+      "54% of PD models"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-23",
+    "question": "Under the approach in the EBA report, how should the long-run average default rate be derived when the historical observation period has too few or too many bad years, and what stops banks drifting downwards?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "Where the period is representative of the likely range of variability of one-year DRs, the long-run average DR is the average of observed one-year DRs. If no or insufficient bad years are included, that average should be adjusted upward; if bad years are over-represented it may be adjusted downward only if the institution can demonstrate a significant correlation between economic indicators and the available one-year DRs. A benchmark (the maximum of the average of one-year DRs over the most recent five years and the average over the whole available period) acts as a backstop; estimating below it must be duly justified and triggers an additional margin of conservatism.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary; 4.8 Long-run average DR (paras 104-109)",
+        "page": "pp.15, 68-69",
+        "supporting_point": "Representativeness test, upward/downward adjustment conditions, five-year/all-period benchmark and additional MoC."
+      }
+    ],
+    "evidence_keywords": [
+      "long-run average DR",
+      "bad years",
+      "significant correlation",
+      "benchmark",
+      "five years",
+      "additional margin of conservatism"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-24",
+    "question": "We're reviewing LGD discounting. What discount rate do the EBA GLs call for and why didn't they just use a higher add-on for retail?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The GLs specify a primary interbank offered rate (e.g. Euribor or a comparable rate) plus a fixed add-on, set at 5%. This is close to the most common existing practice (risk-free rate plus add-on at ~30% of models, 37% of exposures) but still requires change in around 70% of LGD models. A retail/non-retail differentiation of the add-on was considered, but the EBA judged the difference in average discounting rates not significant enough to justify it; higher retail averages stemmed largely from models using original or current effective interest rates.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "pp.16-17",
+        "supporting_point": "Interbank rate plus fixed 5% add-on; 6% average at survey time."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "5.5.4 Discounting rate (paras 187-194)",
+        "page": "pp.104-107",
+        "supporting_point": "Reasons for the approach; ~70% model change; retail vs non-retail add-on rejected."
+      }
+    ],
+    "evidence_keywords": [
+      "discounting rate",
+      "interbank offered rate",
+      "5% add-on",
+      "retail",
+      "effective interest rate"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-25",
+    "question": "when banks calibrate PDs at grade level vs at portfolio level, what extra tests do the EBA GLs want and why does it matter for capital cyclicality?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "If calibration is performed at grade or pool level, institutions should provide additional calibration tests at the level of the relevant calibration segment; if at portfolio level, additional tests at grade or pool level. Institutions must also assess the potential effect of the chosen calibration method on the behaviour of PD estimates over time. This matters because, with calibration at grade level combined with PIT-type rating assignment, rating migrations from economic changes are transmitted to the average portfolio PD, producing cyclical capital requirements; regardless of level, grade PDs should be representative of the long-run average DR.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "p.15",
+        "supporting_point": "Additional calibration tests; assess effect of calibration method on PD behaviour over time."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "4.9 Calibration to the long-run average DR (paras 117, 119)",
+        "page": "pp.73-74",
+        "supporting_point": "Migration across grades and cyclical capital; additional tests at the other level."
+      }
+    ],
+    "evidence_keywords": [
+      "calibration",
+      "grade or pool level",
+      "portfolio level",
+      "additional calibration tests",
+      "cyclical capital requirements"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-26",
+    "question": "How the EBA report want economic loss of cured case to be treated and what was changed from the consultation?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The most common practice was to assume zero economic loss for a cured case, which the EBA considered not prudent. The consultation paper proposed applying the same methodology as for other defaulted exposures without discounting additional recovery cash flows (applied in only about 4% of LGD models, versus about 32% that discount them). After weighing pros and cons, the final GLs favour discounting the artificial cash flows, i.e. the amount still outstanding (principal, interest and/or fees) when the exposure returned to non-defaulted status, thereby changing the CP approach.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "pp.15-16",
+        "supporting_point": "Zero loss not prudent; 4% vs 32%; decision to discount artificial cash flows."
+      }
+    ],
+    "evidence_keywords": [
+      "cured case",
+      "economic loss",
+      "artificial cash flows",
+      "discounting",
+      "not prudent"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-27",
+    "question": "unpaid late fees and capitalised interest after default - in or out of the realised LGD under the EBA GLs?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "They should not increase the economic loss or the amount outstanding at the moment of default; only fees and interest from before default are included. The EBA chose this as operationally easiest, because it does not require data on fees and interest capitalised after default. Survey practice varied: most models (52% for late fees, 44% for capitalised interest) included them in the economic loss only.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "p.16",
+        "supporting_point": "Post-default late fees and capitalised interest excluded from economic loss and exposure at default; survey percentages."
+      }
+    ],
+    "evidence_keywords": [
+      "unpaid late fees",
+      "capitalised interest",
+      "realised LGD",
+      "after default",
+      "operationally easiest"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-28",
+    "question": "We currently use our accounting provisions as the ELBE for defaulted exposures because it's simple. Is that still acceptable under the GLs the EBA report describes? Are there any exceptions?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "In general no. The GLs require ELBE to be estimated with an LGD model, as for non-defaulted exposures, calibrated to current economic conditions and using all relevant post-default information. Specific credit risk adjustments may be used as ELBE only where the provisions model meets, or can be adjusted to meet (e.g. by modifying the discounting rate), the prudential requirements for own LGD estimates and the GLs. An exception allows individually assessed provisions as a reason for override where the institution can prove they are more accurate than the ELBE by facility grade or pool, after adjustment to the economic loss requirements. About 26% of surveyed ELBE models used provisions, and ~63% of ELBE models were expected to need change.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "Executive summary",
+        "page": "p.17",
+        "supporting_point": "Accounting provisions no longer permitted unless from a compliant model; ~63% to change."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "6.4 Relation of LGD in-default and ELBE to credit risk adjustments (paras 252, 259-260)",
+        "page": "pp.136, 139-140",
+        "supporting_point": "SCRA conditions and individually assessed provisions exception."
+      }
+    ],
+    "evidence_keywords": [
+      "ELBE",
+      "accounting provisions",
+      "SCRA",
+      "current economic conditions",
+      "individually assessed provisions"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-29",
+    "question": "do the EBA GLs allow gains and losses to be netted in realised LGD, ie is there a zero floor",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The final GLs adopt a 0% floor on realised LGD for the calculation of the observed average LGD and the estimation of the long-run average LGD, rather than allowing realised gains to offset losses. Irrespective of this, all relevant information may be used in model development for risk differentiation. Under the option chosen, the margin of conservatism for general estimation error is calculated on the full distribution before the floor is applied.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "5.7 Downturn adjustment / zero-floor discussion (paras 228-229)",
+        "page": "pp.125-126",
+        "supporting_point": "Option 2 chosen: 0% floor on realised LGD for the long-run average; risk differentiation may use all information; MoC on full distribution before floor."
+      }
+    ],
+    "evidence_keywords": [
+      "zero floor",
+      "realised LGD",
+      "long-run average LGD",
+      "netting",
+      "full distribution"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-30",
+    "question": "what do the EBA GLs say about how fast new rating info has to be put into the rating, and what must happen in the systems if an obligor defaults?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "EBA IRB"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "New information on a relevant risk driver or rating criterion should be taken into account in the rating assignment in a timely manner, and IT systems and the rating or LGD assignment should be updated and reviewed as soon as possible. If the information relates to default, the obligor's PD must be set to 1 in all relevant IT systems in a timely manner. The CP's three-month limit was relaxed to 'as soon as possible' after industry feedback on burden for corporates, seasonal distortion and qualitative rating components.",
+    "evidence": [
+      {
+        "document": "EBA IRB",
+        "section": "7. Application of risk parameters (paras 265-268)",
+        "page": "p.145",
+        "supporting_point": "Timely incorporation of new information; PD set to 1; three months replaced by 'as soon as possible'."
+      }
+    ],
+    "evidence_keywords": [
+      "new information",
+      "as soon as possible",
+      "PD set to 1",
+      "IT systems",
+      "three months"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-31",
+    "question": "Under the IFRS 9 general approach, when is the loss allowance measured at lifetime expected credit losses and when at 12-month expected credit losses?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "At each reporting date the loss allowance is lifetime ECL if credit risk on the instrument has increased significantly since initial recognition (5.5.3), and 12-month ECL if it has not (5.5.5). The assessment uses the change in the risk of a default occurring over the expected life, comparing the risk at the reporting date with that at initial recognition (5.5.9). If lifetime ECL was recognised previously but the condition is no longer met, the allowance reverts to 12-month ECL (5.5.7). Purchased or originated credit-impaired assets and simplified-approach items are treated separately.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "Section 5.5 Impairment – General approach, paras 5.5.3-5.5.9",
+        "page": "PDF pp.26-27 (printed A390-A391)",
+        "supporting_point": "Lifetime vs 12-month ECL trigger; assessment based on change in risk of default; reversion to 12-month ECL."
+      }
+    ],
+    "evidence_keywords": [
+      "lifetime expected credit losses",
+      "12-month expected credit losses",
+      "significant increase in credit risk",
+      "initial recognition",
+      "risk of a default"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-32",
+    "question": "A few of our corporate loans are 35 days past due only because of a payment-system glitch on the customer side. Do we have to move them to lifetime ECL under IFRS 9?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "There is a rebuttable presumption that credit risk has increased significantly when contractual payments are more than 30 days past due, and it is presumed to be the latest point for lifetime ECL recognition. It can be rebutted only with reasonable and supportable information, available without undue cost or effort, that shows credit risk has not increased significantly; B5.5.20 gives non-payment due to an administrative oversight rather than financial difficulty as an example. So lifetime ECL is not automatically required, but the entity needs evidence to rebut.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.11 (rebuttable presumption)",
+        "page": "PDF p.27 (printed A391)",
+        "supporting_point": "More than 30 days past due presumption and the ability to rebut."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.19-B5.5.20",
+        "page": "PDF p.131 (printed A495)",
+        "supporting_point": "Presumption is the latest point; administrative oversight example."
+      }
+    ],
+    "evidence_keywords": [
+      "30 days past due",
+      "rebuttable presumption",
+      "administrative oversight",
+      "reasonable and supportable information"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-33",
+    "question": "IFRS 9 low credit risk exemption - what qualifies and what doesn't?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "An entity may assume no significant increase in credit risk if the instrument has low credit risk at the reporting date (5.5.10). Credit risk is low if the instrument has a low risk of default, the borrower has a strong near-term capacity to meet cash flow obligations, and adverse longer-term changes may, but will not necessarily, reduce that ability (B5.5.22). It is not low merely because of collateral value (if the instrument would not be low risk without it), nor because it is lower risk than the entity's other instruments or the jurisdiction. An 'investment grade' rating is an example but external ratings are not required (B5.5.23), and losing low-risk status does not by itself trigger lifetime ECL (B5.5.24).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.10",
+        "page": "PDF p.27 (printed A391)",
+        "supporting_point": "Low credit risk simplification."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.22-B5.5.24",
+        "page": "PDF pp.131-132 (printed A495-A496)",
+        "supporting_point": "Definition, exclusions, investment-grade example, treatment when no longer low risk."
+      }
+    ],
+    "evidence_keywords": [
+      "low credit risk",
+      "investment grade",
+      "collateral",
+      "strong capacity",
+      "B5.5.22"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-34",
+    "question": "For credit cards and overdrafts that can be cancelled with one day's notice, over what period does IFRS 9 require expected credit losses to be measured?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "The general rule is the maximum contractual period (including extension options) over which the entity is exposed to credit risk, not a longer period even if consistent with business practice (5.5.19). For instruments that include both a loan and an undrawn commitment where the contractual ability to demand repayment and cancel the commitment does not limit exposure to the contractual notice period, ECL are measured over the period the entity is exposed to credit risk and ECL would not be mitigated by credit risk management actions, even beyond the contractual period (5.5.20). B5.5.39 lists the typical characteristics and B5.5.40 the factors to consider: historical exposure period, time for defaults to follow a significant increase in credit risk, and expected credit risk management actions.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.19-5.5.20",
+        "page": "PDF p.29 (printed A393)",
+        "supporting_point": "General maximum period and the revolving-facility exception."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.38-B5.5.40",
+        "page": "PDF pp.134-135 (printed A498-A499)",
+        "supporting_point": "Characteristics of such instruments and factors for estimating the exposure period."
+      }
+    ],
+    "evidence_keywords": [
+      "maximum contractual period",
+      "revolving credit facilities",
+      "credit risk management actions",
+      "undrawn commitment",
+      "credit cards"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-35",
+    "question": "which receivables always get lifetime ECL under IFRS 9 without having to track credit deterioration? and can we choose differently for leases vs trade",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "Under the simplified approach the loss allowance is always lifetime ECL for trade receivables or contract assets (IFRS 15) that have no significant financing component (or where the practical expedient is applied). For those with a significant financing component, and for lease receivables (IFRS 16), the entity may choose as an accounting policy to measure lifetime ECL. The policy for trade receivables, lease receivables and contract assets can be selected independently, and may be applied separately to finance and operating lease receivables (and to trade receivables versus contract assets).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.15-5.5.16 Simplified approach",
+        "page": "PDF pp.28-29 (printed A392-A393)",
+        "supporting_point": "Always-lifetime items, accounting policy choices and independence of policy selection."
+      }
+    ],
+    "evidence_keywords": [
+      "simplified approach",
+      "trade receivables",
+      "contract assets",
+      "lease receivables",
+      "accounting policy"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-36",
+    "question": "so when does IFRS 9 actually make us assess credit deterioration collectively rather than loan by loan, and how are we meant to group the loans for that?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Collective assessment may be needed so lifetime ECL are recognised when credit risk has increased significantly even if instrument-level evidence is not yet available (B5.5.1). Where an entity lacks reasonable and supportable information to measure lifetime ECL on an individual basis, it should do so collectively using comprehensive credit risk information including forward-looking macroeconomic information, not just past due data (B5.5.4). Instruments may be grouped on shared credit risk characteristics (e.g. instrument type, credit risk ratings, collateral type, date of initial recognition, remaining term, industry, geography, collateral value relative to the asset), without obscuring information by grouping different risks (B5.5.5). If grouping is not possible, lifetime ECL should be recognised on a portion of the assets (B5.5.6).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.1-B5.5.6 Collective and individual assessment basis",
+        "page": "PDF pp.124-126 (printed A488-A490)",
+        "supporting_point": "Collective assessment rationale, comprehensive information, grouping characteristics and portion approach."
+      }
+    ],
+    "evidence_keywords": [
+      "collective basis",
+      "shared credit risk characteristics",
+      "forward-looking macroeconomic information",
+      "grouping"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-37",
+    "question": "IFRS 9 discount rate for ECL - how does it differ for variable-rate loans, loan commitments, and POCI assets?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "ECL are discounted to the reporting date (not the expected default date) using the effective interest rate determined at initial recognition or an approximation; for variable-rate instruments the current effective interest rate is used (B5.5.44). For purchased or originated credit-impaired assets the credit-adjusted effective interest rate is used (B5.5.45). For loan commitments, the EIR (or approximation) that will apply to the resulting financial asset is used (B5.5.47). For guarantees or commitments where the EIR cannot be determined, a rate reflecting the current market assessment of the time value of money and specific risks is used, only if the risks are reflected in the rate rather than in the cash shortfalls (B5.5.48).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.44-B5.5.48 Time value of money",
+        "page": "PDF pp.136-137 (printed A500-A501)",
+        "supporting_point": "Discount rate rules by instrument type."
+      }
+    ],
+    "evidence_keywords": [
+      "discounted to the reporting date",
+      "effective interest rate",
+      "credit-adjusted effective interest rate",
+      "loan commitments",
+      "variable interest rate"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-38",
+    "question": "After a loan is modified but not derecognised, how does IFRS 9 say we assess whether credit risk has significantly increased, and what evidence lets us return to 12-month ECL?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "The entity compares the risk of default at the reporting date (based on the modified contractual terms) with the risk of default at initial recognition (based on the original, unmodified terms) (5.5.12). A modified asset is not automatically treated as lower risk; the assessment uses all reasonable and supportable information, including historical and forward-looking information and the circumstances behind the modification (B5.5.27). Evidence for returning to 12-month ECL may include a history of up-to-date and timely payment against the modified terms; typically the customer must show consistently good payment behaviour over a period, and one on-time payment does not erase a history of missed payments. If the modification leads to derecognition, the modification date is treated as initial recognition (B5.5.26).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.12 Modified financial assets",
+        "page": "PDF p.28 (printed A392)",
+        "supporting_point": "Comparison of default risk on modified vs original terms."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.25-B5.5.27 Modifications",
+        "page": "PDF pp.132-133 (printed A496-A497)",
+        "supporting_point": "Not automatically lower risk; evidence of improved payment behaviour; derecognition case."
+      }
+    ],
+    "evidence_keywords": [
+      "modified financial assets",
+      "original, unmodified terms",
+      "payment behaviour",
+      "derecognition",
+      "initial recognition"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-39",
+    "question": "when do we have to write off under IFRS 9 and can it be just part of the loan?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "An entity must directly reduce the gross carrying amount of a financial asset when it has no reasonable expectations of recovering the asset in its entirety or a portion of it; write-off is a derecognition event (5.4.4). A write-off can relate to the whole asset or a portion. The example in B5.4.9: if the entity expects to recover no more than 30% from enforcing collateral and has no reasonable prospect of further cash flows, it should write off the remaining 70%.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.4.4 Write-off",
+        "page": "PDF p.24 (printed A388)",
+        "supporting_point": "Direct reduction of gross carrying amount when no reasonable expectation of recovery; derecognition event."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "B5.4.9 Write-off",
+        "page": "PDF p.124 (printed A488)",
+        "supporting_point": "Partial write-off example: 30% recovery, write off 70%."
+      }
+    ],
+    "evidence_keywords": [
+      "write-off",
+      "no reasonable expectations of recovering",
+      "gross carrying amount",
+      "derecognition",
+      "70 per cent"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-40",
+    "question": "IFRS 9 conditions for amortised cost classification, and when can assets be reclassified?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "IFRS 9"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "A financial asset is measured at amortised cost if it is held within a business model whose objective is to hold assets to collect contractual cash flows and its contractual terms give rise, on specified dates, to cash flows that are solely payments of principal and interest on the principal outstanding (4.1.2). Where the business model is achieved by both collecting cash flows and selling, and the SPPI test is met, FVOCI applies (4.1.2A); otherwise FVTPL (4.1.4). Reclassification is required when, and only when, the entity changes its business model for managing financial assets (4.4.1); financial liabilities are not reclassified (4.4.2).",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "4.1.2-4.1.4 Classification of financial assets",
+        "page": "PDF pp.18-19 (printed A382-A383)",
+        "supporting_point": "Business model and SPPI conditions for amortised cost, FVOCI and FVTPL."
+      },
+      {
+        "document": "IFRS 9",
+        "section": "4.4.1-4.4.2 Reclassification",
+        "page": "PDF p.22 (printed A386)",
+        "supporting_point": "Reclassification only on change in business model; liabilities not reclassified."
+      }
+    ],
+    "evidence_keywords": [
+      "amortised cost",
+      "business model",
+      "solely payments of principal and interest",
+      "reclassify",
+      "4.4.1"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-41",
+    "question": "i'm calibrating PDs for IRB. How exactly does the Basel Framework want the historical average default rate per grade calculated, and can we weight by EAD?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "PD per rating grade must be based on the observed historical average one-year default rate computed as a simple average based on the number of obligors (count weighted); weighting approaches such as EAD weighting are not permitted (CRE36.78). This applies whichever technique is used (internal default experience, mapping to external data, or statistical default models). Supervisors will not accept mechanical application of a technique without supporting analysis, and PD estimates must be a long-run average of one-year default rates for the grade (CRE36.63).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – Requirements specific to PD estimation (CRE36.78)",
+        "page": "p.446 (PDF page = BIS footer page)",
+        "supporting_point": "Simple count-weighted average; EAD weighting not permitted."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – Overall requirements (CRE36.63)",
+        "page": "p.441",
+        "supporting_point": "PD is long-run average of one-year default rates."
+      }
+    ],
+    "evidence_keywords": [
+      "simple average",
+      "number of obligors",
+      "EAD weighting",
+      "one-year default rate",
+      "CRE36.78"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-42",
+    "question": "Basel IRB minimum data observation period for own LGD - corporate vs retail?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "For corporate and sovereign exposures the LGD observation period should ideally cover at least one complete economic cycle and must in any case be no shorter than seven years for at least one source (CRE36.87). For retail it is a minimum of five years, and the less data a bank has, the more conservative it must be (CRE36.88). If a source covers a longer relevant period, that longer period must be used.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – own-LGD standards for corporate/sovereign and retail (CRE36.87-36.88)",
+        "page": "p.451",
+        "supporting_point": "Seven years (corporate/sovereign) and five years (retail)."
+      }
+    ],
+    "evidence_keywords": [
+      "observation period",
+      "seven years",
+      "five years",
+      "complete economic cycle",
+      "LGD"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-43",
+    "question": "Re-ageing of past due facilities under the IRB rules - what must our policy cover at minimum, and what if we treat a re-aged loan same as other delinquent ones?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Banks need clearly articulated, documented policies on counting days past due, especially re-ageing and the granting of extensions, deferrals, renewals and rewrites. At a minimum the policy must cover: approval authorities and reporting requirements; minimum age of a facility before re-ageing; delinquency levels eligible; maximum number of re-ageings per facility; and reassessment of the borrower's capacity to repay. Policies must be applied consistently and support the use test: if a bank treats a re-aged exposure like other delinquent exposures beyond the past-due cut-off, it must be recorded as in default for IRB purposes.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – Re-ageing (CRE36.74)",
+        "page": "p.444",
+        "supporting_point": "Minimum content of the re-ageing policy and consistency with the use test."
+      }
+    ],
+    "evidence_keywords": [
+      "re-ageing",
+      "days past due",
+      "extensions, deferrals, renewals and rewrites",
+      "use test",
+      "default"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-44",
+    "question": "how many borrower grades does the IRB approach require for corporates? what if my book is mostly one segment?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "A bank must have a minimum of seven borrower grades for non-defaulted borrowers and one for defaulted borrowers (CRE36.19); banks with lending focused on a particular market segment may satisfy this with the minimum number. Banks concentrated in a segment and range of default risk must have enough grades within that range to avoid undue concentrations, and significant concentrations in one grade need convincing empirical evidence that the grade covers a reasonably narrow PD band (CRE36.21). '+' or '-' modifiers count as distinct grades only if complete descriptions and criteria exist and PDs are separately quantified (CRE36.20).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 3 – Rating structure (CRE36.19-36.21)",
+        "page": "p.427",
+        "supporting_point": "Seven non-default grades plus one default grade; concentration and modifier rules."
+      }
+    ],
+    "evidence_keywords": [
+      "seven borrower grades",
+      "default grade",
+      "concentration",
+      "modifiers",
+      "market segment"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-45",
+    "question": "Our PD scorecard is fully automated. Can a statistical model be the basis for ratings under CRE36, and what role must human judgement and oversight still play?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "Statistical models and other mechanical procedures are permissible as the primary or partial basis of rating assignments, but sufficient human judgement and oversight is necessary to capture relevant material information outside the model and ensure appropriate use (CRE36.33). The burden is on the bank to show good predictive power, a reasonable set of predictors, accuracy on average with no known material biases, vetting of data inputs, and representativeness of the build data. Banks need written guidance on combining model results with judgement, procedures for human review focused on known model weaknesses, and a regular validation cycle covering performance and stability, model relationships and testing of outputs against outcomes.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 3 – Use of models (CRE36.33)",
+        "page": "p.432",
+        "supporting_point": "Conditions (1)-(6) for model-based ratings, including human judgement and oversight and validation cycle."
+      }
+    ],
+    "evidence_keywords": [
+      "statistical models",
+      "human judgement",
+      "human review",
+      "predictive power",
+      "validation cycle"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "S-46",
+    "question": "CRE36 credit risk stress test for IRB - what's the minimum severity expected?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "The IRB bank must run a meaningful and reasonably conservative credit risk stress test to assess the effect of specific conditions on its IRB regulatory capital requirements. The objective is not worst-case scenarios, but the test should consider at least the effect of mild recession scenarios; an example is two consecutive quarters of zero growth, assessing the effect on PDs, LGDs and EADs while conservatively taking international diversification into account (CRE36.51). The bank should consider its own ratings migration data, the impact of smaller deteriorations, and external rating migration (CRE36.52), and need only stress portfolios containing the vast majority of exposures (CRE36.53).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 4 – Stress tests used in assessment of capital adequacy (CRE36.51-36.53)",
+        "page": "pp.437-438",
+        "supporting_point": "Mild recession minimum, example, information sources and coverage."
+      }
+    ],
+    "evidence_keywords": [
+      "stress test",
+      "mild recession",
+      "two consecutive quarters of zero growth",
+      "ratings migration",
+      "IRB capital requirements"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "S-47",
+    "question": "Why can't a bank design its rating system just to qualify for IRB, and how long must it have been using it before qualification?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Internal ratings and default and loss estimates must play an essential role in credit approval, risk management, internal capital allocation and corporate governance; systems designed and implemented exclusively to qualify for IRB and used only to provide IRB inputs are not acceptable (CRE36.60). Differences from estimates used for other internal purposes (e.g. life-of-asset PDs in pricing) must be documented and shown to be reasonable. The bank must have a credible track record: a rating system broadly in line with the minimum requirements for at least three years before qualification (also LGD/EAD for advanced IRB), and improvements do not break the three-year requirement (CRE36.61).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 6 – Use of internal ratings (CRE36.60-36.61)",
+        "page": "p.440",
+        "supporting_point": "Use-test principle and three-year track record."
+      }
+    ],
+    "evidence_keywords": [
+      "use test",
+      "essential role",
+      "three years",
+      "track record",
+      "exclusively for the purpose of qualifying"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-48",
+    "question": "What validation comparisons does the Basel IRB framework expect every year and what if realised numbers keep coming out above estimates?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "Banks must regularly compare realised default rates with estimated PDs for each grade and show realised rates are within the expected range; advanced IRB banks must do likewise for LGDs and EADs. Comparisons should use data over as long a period as possible, be clearly documented and be updated at least annually (CRE36.123). Banks must also use other quantitative validation tools and external data comparisons, with methods that do not vary systematically with the economic cycle (CRE36.124-36.125), and have internal standards for when deviations call estimates into question. Where realised values continue to be higher than expected, estimates must be revised upward (CRE36.126).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 8 – Validation of internal estimates (CRE36.122-36.126)",
+        "page": "pp.462-463",
+        "supporting_point": "Annual comparison of realised vs estimated; cycle-independence; upward revision."
+      }
+    ],
+    "evidence_keywords": [
+      "realised default rates",
+      "estimated PDs",
+      "at least annually",
+      "revise estimates upward",
+      "validation"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "S-49",
+    "question": "How does the Basel Framework treat a shortfall or an excess of eligible provisions relative to IRB expected loss for capital purposes?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "Banks compare total eligible provisions (all provisions attributed to IRB exposures, plus discounts on defaulted assets; CRE35.4) with total EL (PD x LGD for non-defaulted exposures; for defaulted exposures the best estimate of expected loss under the advanced approach or supervisory LGD under the foundation approach; CRE35.3). If EL exceeds eligible provisions, the full difference is deducted from CET1 without reduction for tax effects (CAP30.13). If EL is below eligible provisions, the difference may be recognised in Tier 2 up to 0.6% of IRB credit RWA, with a lower limit possible at national discretion (CAP10.19); supervisors must first consider whether EL fully reflects market conditions (CRE35.9).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE35 Calculation of EL and provisions (CRE35.3-35.4, 35.8-35.9)",
+        "page": "pp.419-420",
+        "supporting_point": "EL definition, eligible provisions, supervisory consideration of excess."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CAP30.13 Shortfall of the stock of provisions to expected losses",
+        "page": "p.145",
+        "supporting_point": "Shortfall deducted in full from CET1."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CAP10.19 Tier 2 recognition of excess provisions",
+        "page": "p.132",
+        "supporting_point": "Excess recognised in Tier 2 up to 0.6% of IRB credit RWA."
+      }
+    ],
+    "evidence_keywords": [
+      "expected loss",
+      "eligible provisions",
+      "CET1 deduction",
+      "Tier 2",
+      "0.6%"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "S-50",
+    "question": "floors for retail PD and LGD under IRB - what are they for mortgages and credit card revolvers?",
+    "answerable": true,
+    "category": "single_document",
+    "expected_documents": [
+      "Basel Framework"
+    ],
+    "difficulty": "easy",
+    "reference_answer": "For retail, the PD is the greater of the one-year PD of the grade/pool and 0.1% for QRRE revolvers or 0.05% for all other retail exposures. The LGD floors are 5% for secured mortgages and 50% for unsecured QRRE (transactors and revolvers); other retail unsecured is 30%, and other retail secured varies by collateral (0% financial, 10% receivables, 10% commercial or residential real estate, 15% other physical).",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE32 Risk components for retail exposures (CRE32.58)",
+        "page": "p.383",
+        "supporting_point": "Retail PD floors and LGD parameter floors table."
+      }
+    ],
+    "evidence_keywords": [
+      "PD floor",
+      "0.1%",
+      "QRRE revolvers",
+      "mortgages 5%",
+      "LGD floors"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "X-01",
+    "question": "A bank with approved internal models puts its validation team in the same business line as the developers, with informal separation only. How do SS1/23 and SR 11-7 differ on what is needed to show validator independence?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "SR 11-7"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From PRA SS1/23: the validation function should operate independently of development and model owners, and firms with approval to use internal models for regulatory capital are expected to demonstrate independence through separate reporting lines for validators versus developers and owners, across the MRM framework (4.1(d)); background paragraph 2.14 lists separate reporting lines and incentives, or independent review of test results, as ways to secure impartiality. From SR 11-7: validation should be done by people not responsible for development or use and with no stake in the outcome, but independence is not an end in itself; it may be supported by separate reporting lines yet should be judged by actions and outcomes, other ways to ensure objectivity exist, and some validation work may be done by developers/users if critically reviewed by an independent party who performs additional activities. So SS1/23 is more prescriptive for internal-model firms, while SR 11-7 is outcome-focused.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 4.1(d) Independent validation function; para 2.14",
+        "page": "PDF p.26 (printed p.24); PDF p.8 (printed p.6)",
+        "supporting_point": "Separate reporting lines expected for internal-model firms; ways to achieve impartiality."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – independence discussion",
+        "page": "pp.9-10 (PDF page = printed page)",
+        "supporting_point": "Independence judged by actions and outcomes; developer/user validation subject to independent critical review; influence reflected in reporting lines, title, rank."
+      }
+    ],
+    "evidence_keywords": [
+      "validation independence",
+      "separate reporting lines",
+      "internal models",
+      "actions and outcomes",
+      "independent party"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-02",
+    "question": "We buy a PD model from a vendor who says the internals are proprietary. What are we on the hook for under SS1/23 and SR 11-7, and how does each treat the fact that we can't see the code?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From PRA SS1/23: boards and senior management remain ultimately responsible even with third-party arrangements (2.6(a)); firms should satisfy themselves that vendor models were validated to their own MRM standards, verify the relevance of vendor data and assumptions, and validate their own use and monitor performance using their own outcomes (2.6(b)); documentation of vendor models must be sufficient to validate the firm's use (3.5(a)). From SR 11-7: vendor products follow the same principles as in-house models, though the process may be modified; banks should require developmental evidence, testing results and stated limitations from vendors, validate their own use, and, where code access is limited, rely more on sensitivity analysis and benchmarking; customisation should be documented and justified, and banks need in-house knowledge and contingency plans if the vendor is unavailable. Both require monitoring using the bank's own outcomes; SR 11-7 more explicitly addresses limited code access and vendor exit.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 2.6(a)-(b); Principle 3.5(a)",
+        "page": "PDF p.20 (printed p.18); PDF p.24 (printed p.22)",
+        "supporting_point": "Board responsibility, vendor validation standards, own-use validation, documentation sufficiency."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – Validation of Vendor and Other Third-Party Products",
+        "page": "pp.15-16 (PDF page = printed page)",
+        "supporting_point": "Same principles; vendor evidence; reliance on sensitivity analysis/benchmarking; contingency plans."
+      }
+    ],
+    "evidence_keywords": [
+      "vendor models",
+      "proprietary",
+      "own outcomes",
+      "sensitivity analysis",
+      "contingency plans"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "X-03",
+    "question": "how do SS1/23 and SR 11-7 each expect banks to govern manual adjustments or overrides on model output, specially when they happen again and again for same weakness?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "SR 11-7"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From PRA SS1/23: PMAs need a consistent firm-wide process; for material models they should be documented, supported by senior management and approved at an appropriate level (5.1(c)); results should be presented with and without PMAs (5.1(d)); all PMAs get independent review proportionate to materiality (5.1(e)); documentation must include justification, criteria for calculation, reduction/removal, and triggers for prolonged use to activate validation and remediation (5.1(f)); firms should consider whether material or recurring PMAs for the same limitation indicate flawed design needing recalibration or redevelopment (5.1(g), 3.4(g)). From SR 11-7: ongoing monitoring should include documented analysis of overrides; overrides signal the model is not performing as intended or has limitations; banks should evaluate reasons and track override performance, and a high override rate, or overrides that consistently improve performance, often indicates the model needs revision or redevelopment; adjustments should be conservative and independently reviewed. Both treat recurring adjustments as a red flag for redevelopment; SS1/23 adds formal approval and with/without reporting, SR 11-7 adds performance tracking of overrides.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 5.1 Process for applying post-model adjustments (c)-(g); Principle 3.4(g)",
+        "page": "PDF pp.29-30 (printed pp.27-28); PDF p.24 (printed p.22)",
+        "supporting_point": "Approval, with/without reporting, independent review, documentation triggers, recurring PMAs as sign of flawed design."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – 2. Ongoing Monitoring (overrides); 3. Outcomes Analysis (adjustments)",
+        "page": "pp.13, 15 (PDF page = printed page)",
+        "supporting_point": "Override analysis; high override rate signals need for revision; adjustments governed by conservatism and independent review."
+      }
+    ],
+    "evidence_keywords": [
+      "post-model adjustments",
+      "overrides",
+      "recurring adjustments",
+      "redevelopment",
+      "independent review"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "X-04",
+    "question": "MoC for PD/LGD - what triggers it and how is the total worked out, Basel CRE36 vs the EBA report?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "EBA IRB",
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From Basel Framework: estimates of PD, LGD and EAD involve unpredictable errors, so a bank must add a margin of conservatism related to the likely range of errors; the less satisfactory the methods and data, the larger the margin (CRE36.67), and a greater margin is needed where data are limited or underwriting standards or rating systems have changed (CRE36.78). From the EBA report: the GLs require a framework to quantify, document and monitor estimation errors; 'appropriate adjustments' rectify identified errors while the MoC covers the uncertainty of that correction, errors that cannot be rectified and other uncertainties; MoC is quantified for Category A (data and methodological deficiencies), B (changes in underwriting standards, risk appetite, collection and recovery policies and other additional uncertainty) and C (general estimation error), with the total MoC being the sum of A, B and C.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 (CRE36.67; CRE36.78(1))",
+        "page": "pp.442, 446",
+        "supporting_point": "MoC related to likely range of errors; larger where data/methods weaker."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "3.3 Margin of conservatism (paras 46, 57-58)",
+        "page": "pp.38, 43",
+        "supporting_point": "Appropriate adjustment vs MoC; categories A, B, C; total is the sum."
+      }
+    ],
+    "evidence_keywords": [
+      "margin of conservatism",
+      "likely range of errors",
+      "appropriate adjustment",
+      "Category A, B and C",
+      "sum"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "X-05",
+    "question": "How do the Basel IRB rules and the EBA report treat the definition of default used for model development compared with the one used for risk quantification?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "EBA IRB",
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From Basel Framework: default occurs when the bank considers the obligor unlikely to pay in full without recourse such as realising security, or the obligor is more than 90 days past due on a material obligation (supervisors may substitute up to 180 days for retail and PSE obligations) (CRE36.68). Banks must record defaults using this reference definition and use it for PD (and LGD/EAD) estimation; non-conforming external data may be used only with adjustments demonstrating broad equivalence, and internal data after implementation must be consistent (CRE36.72). From the EBA report: the GLs do not require the definition used for model development (risk differentiation) to be identical to the CRR definition, only consistent over the observation period and without a negative effect on risk differentiation and predictive power, but the definition underlying data used for risk quantification must be consistent with the CRR definition; about 18% of surveyed PD models used a different definition in development.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – Definition of default (CRE36.68, 36.72)",
+        "page": "pp.443-444",
+        "supporting_point": "Reference definition and obligation to use it for estimation with adjustments for inconsistent data."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "3.2 Data requirements (paras 36-37)",
+        "page": "pp.33-34",
+        "supporting_point": "Development vs quantification default definition; 18% different."
+      }
+    ],
+    "evidence_keywords": [
+      "definition of default",
+      "model development",
+      "risk quantification",
+      "90 days past due",
+      "broad equivalence"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-06",
+    "question": "How do CRE36 and the EBA report treat the best estimate of expected loss on defaulted exposures and its link to LGD in default?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "EBA IRB",
+      "Basel Framework"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From Basel Framework (CRE36.86): LGD for a defaulted asset should reflect possible additional unexpected losses during recovery; the bank must construct a best estimate of expected loss based on current economic circumstances and facility status; the excess of LGD over that best estimate is the capital requirement for the asset; and a best estimate below specific provisions plus partial charge-offs attracts supervisory scrutiny and must be justified. From the EBA report: where LGD in-default is ELBE plus an add-on, the add-on must reflect additional unexpected loss during the recovery period (Art. 181(1)(h) CRR); ELBE must reflect current economic conditions; the GLs require ELBE to be estimated with an LGD model calibrated to current conditions (or long-run average LGD with conditions such as a macroeconomic factor and a sensitive risk driver, or a documented adjustment), set discrete reference dates for grouping defaulted exposures by recovery pattern, and restrict use of accounting provisions as ELBE.",
+    "evidence": [
+      {
+        "document": "Basel Framework",
+        "section": "CRE36 Section 7 – own-LGD standards (CRE36.86)",
+        "page": "p.449",
+        "supporting_point": "Best estimate of EL on current conditions; LGD minus best estimate is capital requirement; scrutiny vs provisions."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "6. Estimation of risk parameters for defaulted exposures (paras 250-260) and Executive summary",
+        "page": "pp.135-139, 17-18",
+        "supporting_point": "Add-on reflecting unexpected loss; current economic conditions; reference dates; provisions restriction."
+      }
+    ],
+    "evidence_keywords": [
+      "ELBE",
+      "LGD in-default",
+      "best estimate of expected loss",
+      "unexpected loss during recovery",
+      "current economic conditions"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-07",
+    "question": "I'm trying to explain why our IFRS 9 ECL and our Basel IRB expected loss never match. Going only by these two texts, what are the main design differences in how each is measured?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "Basel Framework"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From IFRS 9: ECL must reflect an unbiased, probability-weighted amount from a range of outcomes, the time value of money (discounted to the reporting date at the effective interest rate), and reasonable and supportable information on past events, current conditions and forecasts (5.5.17, B5.5.44); the aim is neither a worst nor best case (B5.5.41); 12-month ECL is a portion of lifetime ECL weighted by the probability of default within 12 months (B5.5.43). From the Basel Framework: EL is PD x LGD for non-defaulted exposures (CRE35.3), with PD a long-run average of one-year default rates (CRE36.63), a 0.05% PD floor for corporate and bank exposures other than sovereigns (CRE32.4) and retail floors (CRE32.58), LGD reflecting downturn conditions and not below the long-run default-weighted average (CRE36.83) with LGD floors, and a margin of conservatism for estimation error (CRE36.67). The documents do not reconcile the two; the synthesis is that IFRS 9 targets an unbiased, forward-looking estimate, whereas the IRB EL embeds long-run, downturn-aware, floored and conservative inputs.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.17; B5.5.41; B5.5.43; B5.5.44",
+        "page": "PDF p.29, pp.135-136 (printed A393, A499-A500)",
+        "supporting_point": "Unbiased probability-weighted, discounted, forward-looking; not worst/best case; 12-month ECL definition."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CRE35.3; CRE36.63; CRE32.4; CRE36.83; CRE36.67",
+        "page": "pp.419, 441, 368, 448, 442",
+        "supporting_point": "EL = PD x LGD; long-run PD; floors; downturn LGD; margin of conservatism."
+      }
+    ],
+    "evidence_keywords": [
+      "expected credit losses",
+      "expected loss",
+      "unbiased probability-weighted",
+      "long-run average",
+      "margin of conservatism",
+      "floors"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "X-08",
+    "question": "can we just use the Basel 90 days past due default definition for IFRS 9 ECL purposes? how do the two line up",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "Basel Framework"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From IFRS 9 (B5.5.37): the default definition used for ECL must be consistent with the definition used for internal credit risk management for the instrument, considering qualitative indicators where appropriate; there is a rebuttable presumption that default does not occur later than 90 days past due, unless reasonable and supportable information shows a more lagging criterion is appropriate; it must be applied consistently across instruments unless another definition is shown more appropriate. IFRS 9 also says the timing of significant increases in credit risk cannot be aligned to the default definition (B5.5.21). From the Basel Framework (CRE36.68-36.69): default is unlikeliness to pay and/or more than 90 days past due on a material obligation, with indicators such as non-accrual, charge-offs or specific provisions, distressed restructuring and bankruptcy; supervisors may substitute up to 180 days only for retail and PSE obligations. So 90 days is a shared anchor, but IFRS 9 allows a later criterion if rebutted with evidence, while Basel allows 180 days only for those exposure types.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.37 Definition of default; B5.5.21",
+        "page": "PDF p.134 (printed A498); PDF p.131 (printed A495)",
+        "supporting_point": "Internal risk management definition, 90-day rebuttable presumption; SICR not aligned to default."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CRE36.68-36.69 Definition of default",
+        "page": "pp.443-444",
+        "supporting_point": "Unlikeliness to pay, 90 days (up to 180 for retail/PSE), indicators."
+      }
+    ],
+    "evidence_keywords": [
+      "definition of default",
+      "90 days past due",
+      "rebuttable presumption",
+      "unlikely to pay",
+      "180 days"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "X-09",
+    "question": "How do IFRS 9 and the Basel IRB framework respectively treat expected recoveries from collateral and the costs of realising it when measuring a credit loss or LGD?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "Basel Framework"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From IFRS 9: expected cash shortfalls reflect cash flows expected from collateral and credit enhancements that are part of the contractual terms, i.e. the amount and timing of cash flows from foreclosure less the costs of obtaining and selling the collateral, irrespective of whether foreclosure is probable, including flows beyond contractual maturity (B5.5.55); a credit loss is the present value of cash shortfalls discounted at the original effective interest rate (Appendix A), and for credit-impaired assets ECL is gross carrying amount less the PV of estimated future cash flows at the original EIR (B5.5.33). From the Basel Framework: LGD uses economic loss, including material discount effects and material direct and indirect collection costs, not simply accounting loss (CRE36.76); LGD estimates must be grounded in historical recovery rates, not solely on collateral market value (CRE36.85), and borrower-collateral dependence and currency mismatch must be treated conservatively (CRE36.84). Both net costs and consider timing; Basel stresses historical recoveries and conservatism, IFRS 9 expected cash flows at the effective interest rate.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.55 Collateral; B5.5.33; Appendix A 'credit loss'",
+        "page": "PDF p.138 (printed A502); PDF pp.133-134 (printed A497-A498); PDF p.65 (printed A429)",
+        "supporting_point": "Collateral cash flows net of costs, foreclosure irrespective of probability; PV at EIR."
+      },
+      {
+        "document": "Basel Framework",
+        "section": "CRE36.76; CRE36.84-36.85",
+        "page": "pp.445, 449",
+        "supporting_point": "Economic loss with discount effects and costs; historical recovery rates; conservative dependence treatment."
+      }
+    ],
+    "evidence_keywords": [
+      "collateral",
+      "costs of obtaining and selling",
+      "economic loss",
+      "historical recovery rates",
+      "effective interest rate"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-10",
+    "question": "Where model dev data doesn't match the current portfolio, what do SS1/23 and the EBA IRB report each say to do? Is just dropping the data allowed?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From PRA SS1/23 (3.2): development data should be suitable, consistent with the methodology and representative of the portfolios, products or customer base, free of inappropriate bias; where not representative, the impact must be assessed, the limitation reflected in the model's tier (higher uncertainty), and owners and users made aware; adjustments or proxies must be documented, independently validated, monitored and recorded in the inventory. From the EBA report: the GLs require data used for estimation to be representative of the current portfolio (representativeness for risk differentiation, comparability for risk quantification), and non-representativeness for risk quantification should lead not to data exclusion but to appropriate adjustments where possible plus additional MoC, consistent with the CRR requirement to use all observed defaults for LGD estimation.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 3.2 The use of data (a)-(e)",
+        "page": "PDF pp.21-22 (printed pp.19-20)",
+        "supporting_point": "Representativeness, impact assessment, tiering, documentation and validation of adjustments."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "3.2 Data requirements (paras 34-35, 38, 44)",
+        "page": "pp.33-34, 36",
+        "supporting_point": "Representativeness vs comparability; adjustments and MoC rather than exclusion."
+      }
+    ],
+    "evidence_keywords": [
+      "representativeness",
+      "data adjustments",
+      "data exclusion",
+      "tier classification",
+      "margin of conservatism"
+    ],
+    "question_style": "imperfect"
+  },
+  {
+    "id": "X-11",
+    "question": "SS1/23 monitoring/revalidation vs the EBA report's annual review of IRB estimates - how do they compare?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "EBA IRB"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From PRA SS1/23: ongoing monitoring tests performance against thresholds from development testing criteria, checks that estimates, constructs and assumptions remain valid, and considers adjustment, recalibration, redevelopment or replacement (4.4(a)-(b)); tests include benchmarking, sensitivity testing, analysis of overrides and parallel outcomes analysis; monitoring frequency is set by model tier and reports are independently reviewed (4.4(d)-(e)); independent revalidation, typically less detailed than initial validation, takes place at a tier-consistent frequency (4.5). From the EBA report: the GLs require an annual review of estimates through a framework with a minimum scope of analyses, predefined metrics and standards and predefined actions when deviations occur; for PD, the review must analyse whether the most recent data significantly change the long-run average DR, including the likely range of DR and the mix of good and bad years. SS1/23 ties frequency to tier, while the EBA sets an annual cadence for IRB estimates.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principles 4.4 Model performance monitoring and 4.5 Periodic revalidation",
+        "page": "PDF pp.27-28 (printed pp.25-26)",
+        "supporting_point": "Monitoring thresholds, tests, tier-based frequency, independent review and revalidation."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "8. Review of estimates (paras 272-273)",
+        "page": "p.147",
+        "supporting_point": "Annual review framework with predefined metrics and actions; PD long-run average check."
+      }
+    ],
+    "evidence_keywords": [
+      "periodic revalidation",
+      "annual review",
+      "predefined metrics",
+      "tier",
+      "long-run average DR"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "X-12",
+    "question": "If an IRB rating model is wrongly implemented in IT, e.g. ratings are missing or outdated, how do SS1/23 and the EBA report say this should be handled?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "PRA SS1/23",
+      "EBA IRB"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From PRA SS1/23: models should run in thoroughly tested systems under rigorous quality and change control, with findings documented and suitability periodically reassessed (3.6); process verification must confirm inputs are representative and meet data quality standards, that code, integration and user-developed applications are accurate, controlled and auditable, and that reports are accurate and complete (4.3). From the EBA report: the GLs require additional conservatism in the outcomes of assigning exposures to grades or pools where there are deficiencies in IT implementation or in the assignment of parameters in the current portfolio, with a non-exhaustive minimum list of triggers including missing data, missing updates of financial statements or credit bureau data, outdated ratings and missing ratings; IT systems and rating assignment must also be updated as soon as possible when new information arrives. PRA focuses on preventing and verifying implementation errors, the EBA on the conservatism applied when deficiencies exist.",
+    "evidence": [
+      {
+        "document": "PRA SS1/23",
+        "section": "Principle 3.6 Supporting systems; Principle 4.3 Process verification",
+        "page": "PDF p.25 (printed p.23); PDF p.27 (printed p.25)",
+        "supporting_point": "Tested systems, change control, process verification of inputs, calculations and reporting."
+      },
+      {
+        "document": "EBA IRB",
+        "section": "7. Application of risk parameters (paras 265, 269-271; Table 67)",
+        "page": "pp.145-146",
+        "supporting_point": "Additional MoC for implementation/assignment deficiencies; trigger list."
+      }
+    ],
+    "evidence_keywords": [
+      "IT implementation",
+      "process verification",
+      "outdated ratings",
+      "missing ratings",
+      "additional conservatism"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-13",
+    "question": "IFRS 9 says review the ECL methodology regularly - how does that line up with SR 11-7's outcomes analysis and back-testing?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "SR 11-7"
+    ],
+    "difficulty": "medium",
+    "reference_answer": "From IFRS 9 (B5.5.52): entities must regularly review the methodology and assumptions used to estimate ECL to reduce differences between estimates and actual credit loss experience, adjust historical data for current conditions and forecasts, and keep changes in estimates directionally consistent with related observable data; historical loss rates must be applied to consistently defined groups (B5.5.53). From SR 11-7: outcomes analysis compares model outputs with actual outcomes on an ongoing basis; back-testing compares outcomes with forecasts over a period not used in development using expected ranges or confidence intervals, with discrepancies analysed; long-horizon models need early-warning metrics; if results consistently fall outside predetermined thresholds, adjustment, recalibration or redevelopment (with independent review) is warranted. IFRS 9 states the objective of aligning estimates with experience, while SR 11-7 provides the validation techniques.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.52-B5.5.53",
+        "page": "PDF pp.137-138 (printed A501-A502)",
+        "supporting_point": "Regular review of methodology and assumptions to reduce differences from actual loss experience."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "V. Model Validation – 3. Outcomes Analysis",
+        "page": "pp.13-15 (PDF page = printed page)",
+        "supporting_point": "Outcomes analysis, back-testing, early-warning metrics, recalibration when thresholds breached."
+      }
+    ],
+    "evidence_keywords": [
+      "review methodology",
+      "actual credit loss experience",
+      "outcomes analysis",
+      "back-testing",
+      "thresholds"
+    ],
+    "question_style": "concise"
+  },
+  {
+    "id": "X-14",
+    "question": "A bank adds a 'safety' overlay to its ECL model output to cover model uncertainty, citing model risk guidance. How do IFRS 9 and SR 11-7 interact on that?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "SR 11-7"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From IFRS 9: ECL must be an unbiased, probability-weighted amount (5.5.17(a)); the purpose is neither a worst-case nor best-case estimate and it must reflect both the possibility of loss and of no loss (B5.5.41). From SR 11-7: conservatism, including conservative adjustments to outputs, can be a prudent response to model uncertainty but must be justified and substantiated, with a defined and measured conservatism communicated to users; apparent conservatism may not be real or may not last; excessive conservatism can lead users to discount outputs; and footnote 5 says that, for models generating amounts in public financial statements, any adjustment for model uncertainty must comply with generally accepted accounting principles. SR 11-7 does not mention IFRS 9, so the synthesis is by analogy: conservative overlays for model risk that bias reported ECL would be inconsistent with IFRS 9's unbiased measurement, and SR 11-7 itself defers to the accounting framework for financial statement amounts.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "5.5.17(a); B5.5.41",
+        "page": "PDF p.29 (printed A393); PDF p.135 (printed A499)",
+        "supporting_point": "Unbiased probability-weighted ECL; neither worst nor best case."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "IV. Model Development, Implementation, and Use – conservatism and footnote 5",
+        "page": "p.8 (PDF page = printed page)",
+        "supporting_point": "Justified conservatism; footnote 5 on accounting compliance."
+      }
+    ],
+    "evidence_keywords": [
+      "unbiased",
+      "probability-weighted",
+      "conservatism",
+      "model uncertainty",
+      "accounting principles"
+    ],
+    "question_style": "formal"
+  },
+  {
+    "id": "X-15",
+    "question": "We calculate trade receivable loss allowances with an Excel provision matrix built by finance. IFRS 9 seems to allow it as a practical expedient, but does SR 11-7 say anything that would make us treat it like a model needing controls?",
+    "answerable": true,
+    "category": "cross_document",
+    "expected_documents": [
+      "IFRS 9",
+      "SR 11-7"
+    ],
+    "difficulty": "hard",
+    "reference_answer": "From IFRS 9: practical expedients are allowed if consistent with the ECL principles in 5.5.17, with a provision matrix on trade receivables given as an example, using historical loss experience adjusted for current conditions and forecasts (B5.5.35, B5.5.51-52), fixed rates by days past due, and groupings where loss patterns differ; trade receivables without a significant financing component are on lifetime ECL (5.5.15). From SR 11-7: a model is a quantitative method applying statistical, economic, financial or mathematical techniques and assumptions to process input data into quantitative estimates, including expert-judgment inputs; user-developed applications such as spreadsheets are particularly prone to model risk and need rigorous quality and change control; and more qualitative approaches outside the definition should still have a rigorous control process. Neither document decides whether a provision matrix is a 'model'; the synthesis is that it is permitted accounting-wise but, if it meets SR 11-7's definition or is a spreadsheet application, should be inventoried, validated and controlled proportionately.",
+    "evidence": [
+      {
+        "document": "IFRS 9",
+        "section": "B5.5.35; B5.5.51-B5.5.52; 5.5.15",
+        "page": "PDF pp.134, 137-138, 28 (printed A498, A501-A502, A392)",
+        "supporting_point": "Provision matrix practical expedient and adjustment of historical data."
+      },
+      {
+        "document": "SR 11-7",
+        "section": "III. Overview (model definition, footnote 3); V. Model Validation – Ongoing Monitoring (process verification)",
+        "page": "pp.3, 12 (PDF page = printed page)",
+        "supporting_point": "Model definition; spreadsheets prone to model risk; controls for qualitative approaches."
+      }
+    ],
+    "evidence_keywords": [
+      "provision matrix",
+      "practical expedient",
+      "model definition",
+      "user-developed applications",
+      "spreadsheets"
+    ],
+    "question_style": "conversational"
+  },
+  {
+    "id": "U-01",
+    "question": "Which specific SMF function number does SS1/23 assign accountability for the MRM framework to?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "easy",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "SMF",
+      "accountability",
+      "Statement of Responsibilities",
+      "MRM framework"
+    ],
+    "question_style": "concise",
+    "unanswerable_reason": "Support level: partially supported (general expectation only). SS1/23 requires firms to identify the relevant SMF(s) most appropriate to their structure and risk profile, being the most senior individual responsible for model risks, and to reflect this in the Statement of Responsibilities, but it does not name a specific SMF function number. None of the other four documents addresses UK SMF allocation."
+  },
+  {
+    "id": "U-02",
+    "question": "What specific validation tests does the PRA require for large language models used in credit decisioning?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "medium",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "large language models",
+      "validation tests",
+      "interpretability",
+      "explainability",
+      "unstructured data"
+    ],
+    "question_style": "formal",
+    "unanswerable_reason": "Support level: partially supported (general principles only). None of the five documents mentions large language models, generative AI or machine learning. SS1/23 only gives general expectations on complexity, interpretability, explainability, transparency, and alternative/unstructured data in tiering and data policies, but prescribes no LLM-specific validation tests; SR 11-7 predates such models."
+  },
+  {
+    "id": "U-03",
+    "question": "When exactly does the UK implementation of Basel 3.1 start for PRA-regulated banks?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "easy",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "Basel 3.1",
+      "UK implementation",
+      "PRA",
+      "implementation date"
+    ],
+    "question_style": "conversational",
+    "unanswerable_reason": "Support level: completely unsupported. The Basel Framework text is the global BCBS standard (its IRB chapters show an effective version of 01 Jan 2023) and mentions the UK only incidentally; SS1/23, SR 11-7, IFRS 9 and the EBA report do not mention Basel 3.1 or any UK implementation date. The UK go-live date is set in PRA/UK rule-making not supplied here."
+  },
+  {
+    "id": "U-04",
+    "question": "What relative or absolute increase in lifetime PD does IFRS 9 define as a 'significant increase in credit risk'?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "hard",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "significant increase in credit risk",
+      "lifetime PD",
+      "threshold",
+      "IFRS 9"
+    ],
+    "question_style": "formal",
+    "unanswerable_reason": "Support level: partially supported (qualitative guidance only). IFRS 9 requires comparing the risk of default at the reporting date with that at initial recognition (5.5.9) and notes that significance depends on the initial risk of default (B5.5.9), gives non-exhaustive indicators (B5.5.17) and a 30-days-past-due rebuttable presumption, but prescribes no numeric PD-increase threshold, and none of the other documents supplies one."
+  },
+  {
+    "id": "U-05",
+    "question": "How many months should we assume as the behavioural life for revolving credit cards when working out lifetime ECL under IFRS 9?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "medium",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "behavioural life",
+      "credit cards",
+      "lifetime ECL",
+      "number of months"
+    ],
+    "question_style": "conversational",
+    "unanswerable_reason": "Support level: completely unsupported on the number. IFRS 9 (5.5.20, B5.5.39-B5.5.40) says ECL for revolving facilities should be measured over the period of exposure not mitigated by credit risk management actions and lists factors (historical exposure period, time from significant increase in credit risk to default, expected management actions), but gives no specific number of months. No other document states one."
+  },
+  {
+    "id": "U-06",
+    "question": "what drop in Gini or AUC is the threshold that should trigger a PD model recalibration?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "medium",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "Gini",
+      "AUC",
+      "threshold",
+      "recalibration",
+      "PD model"
+    ],
+    "question_style": "imperfect",
+    "unanswerable_reason": "Support level: completely unsupported. The documents say firms should define thresholds for acceptable model performance and criteria for recalibration or redevelopment (SS1/23 2.3(c)(vi), SR 11-7 predetermined thresholds) and the EBA/Basel texts require comparing realised and estimated values, but none specify a Gini or AUC deterioration figure; these are institution-specific calibrations."
+  },
+  {
+    "id": "U-07",
+    "question": "Max size of post-model adjustments as a % of total ECL allowed by the PRA?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "medium",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "post-model adjustments",
+      "cap",
+      "percentage of ECL",
+      "PRA"
+    ],
+    "question_style": "concise",
+    "unanswerable_reason": "Support level: completely unsupported. SS1/23 Principle 5.1 sets governance, approval, with/without reporting, independent review and documentation expectations for PMAs, and IFRS 9 does not address overlays, but no document sets a quantitative cap on PMAs as a percentage of ECL or any other measure."
+  },
+  {
+    "id": "U-08",
+    "question": "How many basis points of CET1 capital impact did the EBA estimate the PD and LGD guidelines would have on EU banks?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "hard",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "CET1 impact",
+      "basis points",
+      "EBA guidelines",
+      "capital requirements",
+      "quantification"
+    ],
+    "question_style": "formal",
+    "unanswerable_reason": "Support level: completely unsupported (the report explicitly declines to quantify). The EBA report states that the survey did not quantify the potential impact of the GLs on capital requirements and only assessed the number of model changes needed; it adds that the final impact would be known only after redevelopment and recalibration. No CET1 figure appears in any of the five documents."
+  },
+  {
+    "id": "U-09",
+    "question": "What probability weights should we use for base, upside and downside macro scenarios in IFRS 9 ECL?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "hard",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "scenario weights",
+      "probability-weighted",
+      "macroeconomic scenarios",
+      "base upside downside"
+    ],
+    "question_style": "conversational",
+    "unanswerable_reason": "Support level: completely unsupported on weights. IFRS 9 requires an unbiased, probability-weighted amount from a range of outcomes, at least two outcomes in scenario-based approaches, and does not require every scenario (5.5.17-5.5.18, B5.5.41-B5.5.42), but prescribes neither the number of scenarios nor the weights; no other document gives scenario weightings."
+  },
+  {
+    "id": "U-10",
+    "question": "what documentation does CCAR require for models used in capital planning scenario analysis?",
+    "answerable": false,
+    "category": "unanswerable",
+    "expected_documents": [],
+    "difficulty": "easy",
+    "reference_answer": null,
+    "evidence": [],
+    "evidence_keywords": [
+      "CCAR",
+      "capital planning",
+      "scenario analysis",
+      "model documentation"
+    ],
+    "question_style": "imperfect",
+    "unanswerable_reason": "Support level: completely unsupported. CCAR (and DFAST) are separate Federal Reserve capital planning and stress-testing regimes that are not described in any supplied document; SR 11-7 gives only general model documentation expectations and does not set CCAR-specific requirements."
+  }
+]

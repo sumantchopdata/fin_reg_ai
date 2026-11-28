@@ -1,0 +1,16 @@
+strategy,document_name,retrieved_chunk_count
+baseline,BaselFramework.pdf,105
+baseline,EBA Report on IRB modelling practices.pdf,82
+baseline,IFRS 9 Financial Instruments.pdf,76
+baseline,PRA SS1-23.pdf,56
+baseline,SR11-7.pdf,56
+dual_index_diversified,BaselFramework.pdf,95
+dual_index_diversified,EBA Report on IRB modelling practices.pdf,82
+dual_index_diversified,IFRS 9 Financial Instruments.pdf,73
+dual_index_diversified,PRA SS1-23.pdf,63
+dual_index_diversified,SR11-7.pdf,62
+title_augmented,BaselFramework.pdf,80
+title_augmented,EBA Report on IRB modelling practices.pdf,88
+title_augmented,IFRS 9 Financial Instruments.pdf,77
+title_augmented,PRA SS1-23.pdf,68
+title_augmented,SR11-7.pdf,62
