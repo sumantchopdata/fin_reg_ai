@@ -30,8 +30,8 @@ MERGED_JSON = ROOT / "data/vector_db/merged.json"
 QUESTIONS_JSON = ROOT / "data/rag_eval_dataset_75.json"
 
 OUTPUT_DIR = ROOT / "generation_evaluation"
-OUTPUT_JSONL = OUTPUT_DIR / "generation_results.jsonl"
-OUTPUT_CSV = OUTPUT_DIR / "generation_results.csv"
+OUTPUT_JSONL = OUTPUT_DIR / "generation_results_cited.jsonl"
+OUTPUT_CSV = OUTPUT_DIR / "generation_results_cited.csv"
 
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
@@ -80,6 +80,61 @@ def load_chunks(path):
                 return data[key]
 
     raise ValueError("Could not find chunk list in merged JSON.")
+
+
+def resolve_citations(citation_ids, selected):
+    """
+    Validate Gemini's citation IDs and map them to retrieved chunks.
+    The C1, C2, etc. ordering must match user_prompt().
+    """
+
+    source_lookup = {
+        f"C{i}": item["chunk"]
+        for i, item in enumerate(selected, start=1)
+    }
+
+    valid_ids = []
+    invalid_ids = []
+    citation_details = []
+    citation_strings = []
+
+    if not isinstance(citation_ids, list):
+        citation_ids = []
+
+    for source_id in citation_ids:
+        source_id = str(source_id).strip()
+
+        if source_id not in source_lookup:
+            invalid_ids.append(source_id)
+            continue
+
+        if source_id in valid_ids:
+            continue
+
+        valid_ids.append(source_id)
+        chunk = source_lookup[source_id]
+
+        detail = {
+            "source_id": source_id,
+            "chunk_id": chunk.get("chunk_id"),
+            "document_name": chunk.get("document_name"),
+            "page_numbers": chunk.get("page_numbers")
+        }
+
+        citation_details.append(detail)
+
+        citation_strings.append(
+            f"{source_id}: {chunk.get('document_name')}, "
+            f"page(s) {chunk.get('page_numbers')} "
+            f"(Chunk {chunk.get('chunk_id')})"
+        )
+
+    return {
+        "valid_ids": valid_ids,
+        "invalid_ids": invalid_ids,
+        "citation_details": citation_details,
+        "citation_strings": citation_strings
+    }
 
 
 def answer_to_dict(answer):
@@ -217,19 +272,27 @@ def evaluate_question(
     answer = ask_llm(prompt)
     answer_dict = answer_to_dict(answer)
 
-    # 4. Store retrieval and generation outputs
+    # 4. Resolve Gemini citation IDs to actual retrieved chunks
+    citation_result = resolve_citations(
+        citation_ids=answer_dict.pop("citation_ids", []),
+        selected=selected
+    )
+
+    answer_dict["citation_ids"] = citation_result["valid_ids"]
+    answer_dict["citations"] = citation_result["citation_strings"]
+
+    # 5. Store retrieval and generation outputs
     result = {
         "id": question_id,
         "status": "success",
         "question": query,
 
-        # Retain the original benchmark metadata and reference answer
         "benchmark": question,
-
         "retrieval_config": RETRIEVAL_CONFIG,
 
         "retrieved_chunks": [
             {
+                "source_id": f"C{i}",
                 "position": item["position"],
                 "chunk_id": item["chunk"].get("chunk_id"),
                 "document_name": item["chunk"].get("document_name"),
@@ -237,14 +300,22 @@ def evaluate_question(
                 "rrf_score": item["rrf_score"],
                 "text": item["chunk"].get("text")
             }
-            for item in selected
+            for i, item in enumerate(selected, start=1)
         ],
 
-        "generated_answer": answer_dict
+        "generated_answer": answer_dict,
+
+        "citation_validation": {
+            "valid_source_ids": citation_result["valid_ids"],
+            "invalid_source_ids": citation_result["invalid_ids"],
+            "citation_details": citation_result["citation_details"]
+        }
     }
 
     print("Generation completed.")
     print("Confidence:", answer_dict.get("confidence"))
+    print("Valid citations:", citation_result["valid_ids"])
+    print("Invalid citations:", citation_result["invalid_ids"])
 
     return result
 
@@ -286,6 +357,12 @@ def export_csv(jsonl_path, csv_path):
             "executive_summary": answer.get("executive_summary"),
             "technical_explanation": answer.get("technical_explanation"),
             "citations": json.dumps(answer.get("citations", [])),
+            "citation_ids": json.dumps(answer.get("citation_ids", [])),
+            "invalid_citation_ids": json.dumps(
+                record.get("citation_validation", {}).get(
+                    "invalid_source_ids", []
+                )
+            ),
             "confidence": answer.get("confidence"),
 
             "retrieved_chunk_ids": json.dumps([

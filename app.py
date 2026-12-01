@@ -1,144 +1,376 @@
+import json
+from pathlib import Path
+
 import streamlit as st
-st.set_page_config(layout="wide")
 
-with st.spinner("Loading the RAG system ..."):
+st.set_page_config(
+    page_title="Financial Regulation Assistant",
+    page_icon="📚",
+    layout="wide",
+)
 
-    import os, google
-    from src.llm import ask_llm
-    from src.prompting import user_prompt
-    from src.embed import embed_text, load_chunk_from_json
-    from src.retrieve import load_faiss_index, retrieve_vectors, retrieve_chunks
+# ---------------------------------------------------------------------
+# Imports from the project's existing modules
+# ---------------------------------------------------------------------
+from src.embed import get_embedding_model, load_chunk_from_json
+from src.llm import ask_llm
+from src.prompting import user_prompt
+from src.retrieve import load_faiss_index
+
+# The retrieval sweep script contains the same retrieval functions used
+# during evaluation. Keep this file in the project root and name it
+# final_retrieval_sweep_fixed.py.
+from final_retrieval_sweep_fixed import (
+    CANDIDATE_K,
+    CURRENT_MAX_CHUNKS,
+    CURRENT_NEW_BONUS,
+    CURRENT_REPEAT_PENALTY,
+    CURRENT_RRF_K,
+    TOP_K,
+    fuse_rankings,
+    precompute_rankings,
+    select_chunks,
+)
+
+
+# ---------------------------------------------------------------------
+# Cached resources and configuration
+# ---------------------------------------------------------------------
+@st.cache_resource
+def get_cached_embedding_model():
+    return get_embedding_model()
+
+
+@st.cache_data
+def load_retrieval_config():
+    """Load the selected sweep configuration, or use script defaults."""
+    config_path = Path("final_retrieval_sweep_results/best_config.json")
+
+    defaults = {
+        "rrf_k": CURRENT_RRF_K,
+        "max_chunks": CURRENT_MAX_CHUNKS,
+        "new_bonus": CURRENT_NEW_BONUS,
+        "repeat_penalty": CURRENT_REPEAT_PENALTY,
+        "top_k": TOP_K,
+        "candidate_k": CANDIDATE_K,
+    }
+
+    if not config_path.exists():
+        return defaults, False
+
+    try:
+        with config_path.open("r", encoding="utf-8") as file:
+            saved_config = json.load(file)
+
+        # Only take parameters used by the runtime retrieval functions.
+        for key in ("rrf_k", "max_chunks", "new_bonus", "repeat_penalty"):
+            if key not in saved_config:
+                raise ValueError(f"Missing '{key}' in {config_path}")
+
+        return {
+            **defaults,
+            **{
+                key: saved_config[key]
+                for key in (
+                    "rrf_k",
+                    "max_chunks",
+                    "new_bonus",
+                    "repeat_penalty",
+                    "top_k",
+                    "candidate_k",
+                )
+                if key in saved_config
+            },
+        }, True
+
+    except Exception as exc:
+        st.warning(
+            f"Could not read {config_path}: {exc}. "
+            "Using the retrieval script's default parameters."
+        )
+        return defaults, False
+
+
+@st.cache_data
+def load_chunks():
+    return load_chunk_from_json("data/vector_db/merged.json")
+
+
+@st.cache_resource
+def load_indexes():
+    # The baseline and title-augmented indexes must have been built from
+    # the same merged chunk ordering.
+    baseline_index = load_faiss_index()
+    title_index = load_faiss_index("title")
+    return baseline_index, title_index
+
+
+def retrieve_for_query(query, chunks, baseline_index, title_index, model, config):
+    """
+    Run the application's runtime version of the evaluated retrieval flow:
+    dual-index search -> RRF fusion -> multi-document diversity selection.
+    """
+    question = {
+        "id": "APP_QUERY",
+        "question": query,
+    }
+
+    rankings = precompute_rankings(
+        questions=[question],
+        baseline_index=baseline_index,
+        title_index=title_index,
+        model=model,
+        chunks=chunks,
+    )
+
+    candidates = fuse_rankings(
+        question_id="APP_QUERY",
+        cache=rankings,
+        chunks=chunks,
+        rrf_k=int(config["rrf_k"]),
+    )
+
+    selected = select_chunks(
+        question=question,
+        candidates=candidates,
+        config={
+            "rrf_k": int(config["rrf_k"]),
+            "max_chunks": int(config["max_chunks"]),
+            "new_bonus": float(config["new_bonus"]),
+            "repeat_penalty": float(config["repeat_penalty"]),
+        },
+        use_diversity=True,
+    )
+
+    # The retrieval sweep returns candidate records; the LLM prompt expects
+    # the original chunk dictionaries.
+    return [item["chunk"] for item in selected]
+
+
+def build_citations(answer, retrieved_chunks):
+    source_lookup = {
+        f"C{i}": chunk
+        for i, chunk in enumerate(retrieved_chunks, start=1)
+    }
+
+    citations = []
+    invalid_ids = []
+
+    for source_id in answer.citation_ids:
+        chunk = source_lookup.get(source_id)
+
+        if chunk is None:
+            invalid_ids.append(source_id)
+            continue
+
+        citation = (
+            f"**{source_id}** — {chunk.get('document_name', 'Unknown document')}, "
+            f"page(s) {chunk.get('page_numbers', 'Not specified')} "
+            f"(Chunk {chunk.get('chunk_id', 'Unknown')})"
+        )
+
+        if citation not in citations:
+            citations.append(citation)
+
+    return citations, invalid_ids
+
+
+# ---------------------------------------------------------------------
+# Application UI
+# ---------------------------------------------------------------------
 
 st.title("Financial Regulation Assistant")
-st.header('✨ Your one-stop AI-based solution to understand finance model-related regulations!')
+st.subheader(
+    "Ask questions about financial regulation, banking models, "
+    "model risk management and accounting standards."
+)
 
-st.write('For educational purposes only.')
+st.info(
+    "Educational and research support only. Responses are generated by an "
+    "AI system and should not be treated as regulatory, legal or accounting advice."
+)
 
-st.subheader('📃 Documents currently supported:')
+# Show the supported corpus based on the PDFs present in the project.
+st.markdown("### 📃 Supported documents")
 
-doc_list = os.listdir('data/raw_pdfs')
+documents_dir = Path("data/raw_pdfs")
+if documents_dir.exists():
+    document_names = sorted(
+        path.name for path in documents_dir.iterdir()
+        if path.is_file() and path.suffix.lower() == ".pdf"
+    )
 
-doc_list_1 = doc_list[:len(doc_list)//2]
-doc_list_2 = doc_list[len(doc_list)//2:]
-
-cols_1 = st.columns(len(doc_list_1))
-cols_2 = st.columns(len(doc_list_2))
-
-for col, doc in zip(cols_1, doc_list_1):
-    with col:
-        st.write('-', doc, '\n')
-
-for col, doc in zip(cols_2, doc_list_2):
-    with col:
-        st.write('-', doc, '\n')
+    if document_names:
+        columns = st.columns(min(3, len(document_names)))
+        for index, document in enumerate(document_names):
+            with columns[index % len(columns)]:
+                st.markdown(f"- {document}")
+    else:
+        st.caption("No PDF files found in data/raw_pdfs.")
+else:
+    st.caption("The data/raw_pdfs directory was not found.")
 
 examples = [
     "When using a third-party vendor model, what validation activities is the bank still expected to perform before relying on the model?",
     "Why do the EBA Guidelines require institutions to calculate observed one-year default rates at least quarterly?",
     "When is the look-through approach required for determining market risk capital for an investment fund?",
     "When may a bank apply a downward adjustment to the long-run average default rate during PD calibration?",
-    "Why should model validators be organisationally independent from model developers?"
+    "Why should model validators be organisationally independent from model developers?",
 ]
 
-st.write("## Try asking")
+st.markdown("### 💬 Try asking")
+example_columns = st.columns(len(examples))
 
-cols = st.columns(len(examples))
+for column, example in zip(example_columns, examples):
+    with column:
+        if st.button(example, use_container_width=True):
+            st.session_state["query"] = example
 
-for col, example in zip(cols, examples):
-    with col:
-        if st.button(example):
-            st.session_state.query = example
+query = st.text_area(
+    "Ask a question",
+    key="query",
+    height=100,
+    placeholder="Enter a question about one or more of the supported regulatory documents...",
+)
 
-query = st.text_input("Ask a question", key="query")
+search_clicked = st.button(
+    "Search",
+    type="primary",
+    use_container_width=True,
+    disabled=not query.strip(),
+)
 
-if st.button("Search"):
+if search_clicked:
+    try:
+        with st.status("Processing your question...", expanded=True) as status:
+            st.write("🔹 Loading regulatory chunks and retrieval resources")
+            chunks = load_chunks()
+            baseline_index, title_index = load_indexes()
+            model = get_cached_embedding_model()
+            config, loaded_saved_config = load_retrieval_config()
 
-    with st.status("Processing your query...", expanded=True) as status:
-
-        st.write("🔹 Embedding query")
-        query_embedding = embed_text(query).reshape((1,384))
-
-        st.write("🔹 Retrieving relevant chunks")
-
-        index = load_faiss_index()
-        I = retrieve_vectors(query_embedding, index, k=5)
-
-        st.write("🔹 Preparing prompt")
-        merged = load_chunk_from_json("data/vector_db/merged.json")
-        my_chunks = retrieve_chunks(merged, I)
-        u_prompt = user_prompt(my_chunks, query)
-
-        st.write("🔹 Asking Gemini the structured prompt")
-
-        try:
-            answer = ask_llm(u_prompt)
-            status.update(label="✅ Completed!", state="complete")
-
-            st.session_state["my_chunks"] = my_chunks
-            st.session_state["answer"] = answer
-                        
-
-        except google.genai.errors.ServerError:
-            status.update(label="❌ Terminated!", state="error")
-            st.error("Gemini is currently experiencing high demand. Please try again in a few minutes.")
-            st.stop()
-
-        except Exception as e:
-            status.update(label="❌ Failed!", state="error")
-            st.exception(e)
-            st.stop()
-
-    if "answer" in st.session_state:
-        answer = st.session_state["answer"]
-        chunks = st.session_state["my_chunks"]
-
-        st.subheader('⚠️ Disclaimer')
-        st.warning('Responses are generated from retrieved regulatory documents using generative AI, which can make mistakes.')
-
-        st.subheader("📄 Summary")
-        st.markdown(
-            f"""
-                <div style="text-align: justify;">
-                {answer.executive_summary}
-                </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        st.subheader("🔍 Technical Explanation")
-        st.markdown(
-            f"""
-                <div style="text-align: justify;">
-                {answer.technical_explanation}
-                </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        st.subheader("📚 Sources")
-        st.markdown(
-        "\n".join(f"{i+1}. {citation}"
-                for i, citation in enumerate(answer.citations))
-        )
-
-        st.subheader("🎯 Confidence")
-        if answer.confidence == 'High':
-            st.success('High Confidence')
-        if answer.confidence == 'Medium':
-            st.warning('Medium Confidence')
-        if answer.confidence == 'Low':
-            st.error('Low Confidence')
-
-        with st.expander("🧩 See Retrieved Chunks"):
-            for chunk in st.session_state["my_chunks"]:
-                st.markdown(f"### Chunk {chunk['chunk_id']}")
-                st.write(f"**Document:** {chunk['document_name']}")
-                st.write(f"**Pages:** {chunk['page_numbers']}")
-                st.markdown(
-                    f"""
-                        <div style="text-align: justify;">
-                        {chunk["text"]}
-                        </div>
-                    """,
-                    unsafe_allow_html=True,
+            # Basic consistency checks prevent silently retrieving the wrong
+            # chunks if an index and merged.json are out of sync.
+            if baseline_index.ntotal != len(chunks):
+                raise ValueError(
+                    "Baseline FAISS index size does not match merged.json: "
+                    f"{baseline_index.ntotal} vectors vs {len(chunks)} chunks."
                 )
+
+            if title_index.ntotal != len(chunks):
+                raise ValueError(
+                    "Title FAISS index size does not match merged.json: "
+                    f"{title_index.ntotal} vectors vs {len(chunks)} chunks."
+                )
+
+            st.write("🔹 Searching baseline and title-augmented FAISS indexes")
+            retrieved_chunks = retrieve_for_query(
+                query=query.strip(),
+                chunks=chunks,
+                baseline_index=baseline_index,
+                title_index=title_index,
+                model=model,
+                config=config,
+            )
+
+            if not retrieved_chunks:
+                raise RuntimeError("The retrieval pipeline returned no chunks.")
+
+            st.write("🔹 Preparing the source-labelled context")
+            prompt = user_prompt(retrieved_chunks, query.strip())
+
+            st.write("🔹 Generating a structured answer with Gemini")
+            answer = ask_llm(prompt)
+
+            citations, invalid_ids = build_citations(answer, retrieved_chunks)
+
+            st.session_state["answer"] = answer
+            st.session_state["retrieved_chunks"] = retrieved_chunks
+            st.session_state["citations"] = citations
+            st.session_state["invalid_citation_ids"] = invalid_ids
+            st.session_state["last_query"] = query.strip()
+            st.session_state["retrieval_config"] = config
+            st.session_state["loaded_saved_config"] = loaded_saved_config
+
+            status.update(
+                label="✅ Answer generated",
+                state="complete",
+                expanded=False,
+            )
+
+    except Exception as exc:
+        st.error("The query could not be completed.")
+        st.exception(exc)
+
+
+# ---------------------------------------------------------------------
+# Display the latest answer outside the Search button block so that
+# Streamlit reruns do not make the answer disappear.
+# ---------------------------------------------------------------------
+
+if "answer" in st.session_state:
+    answer = st.session_state["answer"]
+    retrieved_chunks = st.session_state["retrieved_chunks"]
+
+    st.divider()
+    st.caption(f"Question: {st.session_state.get('last_query', '')}")
+
+    st.markdown("### 📄 Summary")
+    st.markdown(answer.executive_summary)
+
+    st.markdown("### 🔍 Technical explanation")
+    st.markdown(answer.technical_explanation)
+
+    st.markdown("### 📚 Sources")
+    citations = st.session_state.get("citations", [])
+
+    if citations:
+        for citation in citations:
+            st.markdown(f"- {citation}")
+    else:
+        st.warning(
+            "The model did not return any valid supporting source IDs. "
+            "Treat the answer as unsupported by the displayed retrieved evidence."
+        )
+
+    invalid_ids = st.session_state.get("invalid_citation_ids", [])
+    if invalid_ids:
+        st.error(
+            "The model returned citation IDs that were not present in the "
+            f"retrieved context: {', '.join(invalid_ids)}"
+        )
+
+    st.markdown("### 🎯 Model confidence")
+    confidence = answer.confidence
+
+    if confidence == "High":
+        st.success("High")
+    elif confidence == "Medium":
+        st.warning("Medium")
+    else:
+        st.error("Low")
+
+    config = st.session_state.get("retrieval_config", {})
+    config_source = (
+        "selected parameter-sweep configuration"
+        if st.session_state.get("loaded_saved_config")
+        else "fallback defaults from the retrieval script"
+    )
+
+    with st.expander("⚙️ Retrieval configuration"):
+        st.caption(f"Configuration source: {config_source}")
+        st.json(config)
+
+    with st.expander("🧩 Retrieved chunks"):
+        for index, chunk in enumerate(retrieved_chunks, start=1):
+            st.markdown(f"#### C{index} — Chunk {chunk.get('chunk_id', 'Unknown')}")
+            st.write(f"**Document:** {chunk.get('document_name', 'Unknown')}")
+            st.write(f"**Pages:** {chunk.get('page_numbers', 'Not specified')}")
+            st.markdown(chunk.get("text", ""))
+
+st.divider()
+st.caption(
+    "This assistant can retrieve incomplete or irrelevant passages and may "
+    "omit important regulatory conditions. Always verify material conclusions "
+    "against the original source documents."
+)

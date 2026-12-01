@@ -2,6 +2,7 @@
 # send the prompt to llm and print answer
 
 from src.prompting import SYSTEM_PROMPT
+from typing import Literal
 import os
 from dotenv import load_dotenv
 from google import genai
@@ -43,8 +44,8 @@ def ask_llm(user_prompt, SYSTEM_PROMPT=SYSTEM_PROMPT, model="gemini-3.5-flash"):
     class RAGAnswer(BaseModel):
         executive_summary: str
         technical_explanation: str
-        citations: list[str]
-        confidence: str
+        citation_ids: list[str]
+        confidence: Literal["Low", "Medium", "High"]
 
     client = create_client()
     response = client.models.generate_content(
