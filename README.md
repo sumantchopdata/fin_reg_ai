@@ -176,6 +176,74 @@ This application intentionally exposes retrieved context so users can verify:
 
 This improves transparency and user trust.
 
+## 📊 Ablation Study: Evaluating Retrieval Enhancements
+
+Building a retrieval pipeline is only half the problem. An important question is whether additional retrieval techniques actually improve the quality and completeness of the evidence supplied to the LLM.
+
+To investigate this, I conducted a controlled ablation study comparing four retrieval configurations on a benchmark of **65 answerable questions**, including both single-document and cross-document questions.
+
+### Experimental Setup
+
+The experiment evaluated the incremental contribution of two retrieval enhancements:
+
+- **Query Decomposition:** Breaking a complex question into more focused sub-queries to improve retrieval of information spread across different sections or documents.
+- **Retrieval Diversity:** Introducing diversity into the retrieved results to reduce redundancy and improve coverage of distinct pieces of evidence.
+
+Four configurations were compared:
+
+| Configuration | Retrieval Strategy |
+|---|---|
+| A | Reciprocal Rank Fusion (RRF) baseline |
+| B | RRF + Retrieval Diversity |
+| C | RRF + Query Decomposition |
+| D | RRF + Query Decomposition + Retrieval Diversity |
+
+### Results
+
+The primary evaluation metric was **Full Retrieval Coverage**: the proportion of questions for which the retrieved results contained all the information required to address the question.
+
+| Configuration | Full Coverage | Partial Coverage | Avg. Keyword Coverage |
+|---|---:|---:|---:|
+| A — RRF Baseline | 89.2% | 98.5% | 78.0% |
+| B — RRF + Diversity | 96.9% | 100% | 79.6% |
+| C — RRF + Decomposition | 93.8% | 100% | 79.1% |
+| D — Combined Approach | **98.5%** | **100%** | 79.5% |
+
+The combined approach achieved the highest full retrieval coverage, improving it from **89.2% to 98.5%** compared with the baseline.
+
+### Single-Document vs. Cross-Document Questions
+
+An important finding was that retrieval enhancements had a much larger impact on questions requiring evidence from multiple documents.
+
+| Configuration | Single-Document Coverage | Cross-Document Coverage |
+|---|---:|---:|
+| A — RRF Baseline | 98.1% | 45.5% |
+| B — RRF + Diversity | 100% | 81.8% |
+| C — RRF + Decomposition | 100% | 63.6% |
+| D — Combined Approach | **100%** | **90.9%** |
+
+While the baseline already performed well on single-document questions, it struggled to retrieve sufficiently complete evidence for questions spanning multiple regulatory documents.
+
+Adding retrieval diversity substantially improved cross-document coverage. Query decomposition provided a further improvement when combined with diversity.
+
+### Key Observations
+
+1. **Retrieval diversity had the strongest individual contribution.** Configuration B improved full coverage from 89.2% to 96.9%, suggesting that reducing redundant retrieval results is particularly valuable when answering questions requiring multiple pieces of evidence.
+
+2. **Query decomposition complemented retrieval diversity.** Configuration C achieved 93.8% full coverage, while combining both techniques in Configuration D achieved the best overall result at 98.5%.
+
+3. **Cross-document retrieval was the main challenge.** The baseline achieved only 45.5% coverage on cross-document questions. The combined approach increased this to 90.9%, demonstrating the value of retrieval enhancements for questions requiring evidence from multiple sources.
+
+4. **Improvements were concentrated in retrieval completeness.** Average keyword coverage increased more modestly, from 78.0% to 79.5%. This distinction is important: the improvement in full coverage does not imply an equivalent improvement in the proportion of all relevant keywords retrieved.
+
+### Conclusion
+
+The ablation study provided empirical support for combining query decomposition and retrieval diversity rather than relying on a basic retrieval pipeline alone.
+
+The resulting approach is particularly beneficial for financial regulatory research, where answering a question often requires synthesising evidence across multiple documents, regulatory frameworks and sections.
+
+**Evaluation note:** The benchmark contains 65 questions, including only 11 cross-document questions. The results should therefore be interpreted as evidence from this benchmark rather than a guarantee of performance on all regulatory queries. The decomposition queries used in this experiment were manually authored. Full retrieval coverage and keyword coverage measure retrieval completeness; they should not be interpreted as measures of generated-answer correctness.
+
 ## 🚀 Getting Started
 ### Prerequisites
 
