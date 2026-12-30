@@ -20,18 +20,20 @@ from src.retrieve import load_faiss_index
 # The retrieval sweep script contains the same retrieval functions used
 # during evaluation. Keep this file in the project root and name it
 # final_retrieval_sweep_fixed.py.
-from final_retrieval_sweep_fixed import (
+from scripts.final_retrieval_sweep_fixed import (
     CANDIDATE_K,
     CURRENT_MAX_CHUNKS,
     CURRENT_NEW_BONUS,
     CURRENT_REPEAT_PENALTY,
     CURRENT_RRF_K,
+    ROOT,
     TOP_K,
     fuse_rankings,
     precompute_rankings,
     select_chunks,
 )
 
+ROOT = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------------
 # Cached resources and configuration
@@ -44,7 +46,7 @@ def get_cached_embedding_model():
 @st.cache_data
 def load_retrieval_config():
     """Load the selected sweep configuration, or use script defaults."""
-    config_path = Path("final_retrieval_sweep_results/best_config.json")
+    config_path = ROOT / "config/retrieval/best_config.json"
 
     defaults = {
         "rrf_k": CURRENT_RRF_K,
@@ -93,7 +95,7 @@ def load_retrieval_config():
 
 @st.cache_data
 def load_chunks():
-    return load_chunk_from_json("data/vector_db/merged.json")
+    return load_chunk_from_json(ROOT / "data/vector_db/merged.json")
 
 
 @st.cache_resource
@@ -193,7 +195,7 @@ st.info(
 # Show the supported corpus based on the PDFs present in the project.
 st.markdown("### 📃 Supported documents")
 
-documents_dir = Path("data/raw_pdfs")
+documents_dir = ROOT / "data/raw_pdfs"
 if documents_dir.exists():
     document_names = sorted(
         path.name for path in documents_dir.iterdir()

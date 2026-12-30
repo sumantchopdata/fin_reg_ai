@@ -30,3 +30,9 @@ venv/
 
 # Test cache
 .pytest_cache/
+
+# Experiment outputs — not needed by the application
+results/
+
+# Local development files
+*.ipynb

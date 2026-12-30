@@ -10,17 +10,23 @@ import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-BASELINE_INDEX_PATH = "data/vector_db/regulations.index"
-TITLE_INDEX_PATH = "data/vector_db/regulations_title.index"
-MERGED_JSON_PATH = "data/vector_db/merged.json"
-QUESTIONS_PATH = "data/fin_reg_ai_75_question_evaluation_dataset.json"
+BASELINE_INDEX_PATH = ROOT / "data/vector_db/regulations.index"
+TITLE_INDEX_PATH = ROOT / "data/vector_db/regulations_title.index"
+MERGED_JSON_PATH = ROOT / "data/vector_db/merged.json"
+QUESTIONS_PATH = ROOT / "data/fin_reg_ai_75_question_evaluation_dataset.json"
 
-OUTPUT_DIR = Path("ablation_results")
+OUTPUT_DIR = ROOT / "results/ablation"
 
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
