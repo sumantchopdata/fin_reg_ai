@@ -4,6 +4,14 @@ import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
+
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from src.embed import load_chunk_from_json, get_embedding_model
 from src.retrieve import load_faiss_index
 

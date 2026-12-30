@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 # Reuse the exact retrieval implementation from your sweep
-import final_retrieval_sweep_fixed as retrieval
+from scripts import final_retrieval_sweep_fixed as retrieval
 
 from src.prompting import user_prompt
 from src.llm import ask_llm
@@ -29,7 +29,7 @@ MERGED_JSON = ROOT / "data/vector_db/merged.json"
 
 QUESTIONS_JSON = ROOT / "data/rag_eval_dataset_75.json"
 
-OUTPUT_DIR = ROOT / "generation_evaluation"
+OUTPUT_DIR = ROOT / "results/generation_evaluation"
 OUTPUT_JSONL = OUTPUT_DIR / "generation_results_cited.jsonl"
 OUTPUT_CSV = OUTPUT_DIR / "generation_results_cited.csv"
 

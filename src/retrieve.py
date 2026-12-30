@@ -4,17 +4,33 @@
 import faiss
 import streamlit as st
 
+from src.config import FAISS_INDEX, FILENAME_INDEX, TITLE_INDEX
+
 @st.cache_resource
 def load_faiss_index(config=None):
-    if config==None:
-        index = faiss.read_index("data/vector_db/regulations.index")
-    elif config in ['filename', 'title']:
-        index = faiss.read_index(f"data/vector_db/regulations_{config}.index")
-    return index
+    index_paths = {
+        None: FAISS_INDEX,
+        "filename": FILENAME_INDEX,
+        "title": TITLE_INDEX
+    }
+
+    if config not in index_paths:
+        raise ValueError(f"Unknown index configuration: {config}")
+
+    index_path = index_paths[config]
+
+    if not index_path.exists():
+        raise FileNotFoundError(
+            f"FAISS index not found: {index_path}"
+        )
+
+    return faiss.read_index(str(index_path))
+
 
 def retrieve_vectors(query_embedding, index, k=3):
     _, I = index.search(query_embedding, k)
     return I.tolist()[0]
+
 
 def retrieve_chunks(chunk_list, I):
     """
@@ -22,6 +38,8 @@ def retrieve_chunks(chunk_list, I):
     I: FAISS vector positions
     """
 
-    retrieved_chunks = [chunk_list[i] for i in I if 0 <= i < len(chunk_list)]
-
-    return retrieved_chunks
+    return [
+        chunk_list[i]
+        for i in I
+        if 0 <= i < len(chunk_list)
+    ]

@@ -4,13 +4,19 @@ import json
 import re
 from collections import defaultdict
 from itertools import product
-from pathlib import Path
 
 import faiss
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 # ============================================================
 # 1. CONFIGURATION
@@ -44,7 +50,7 @@ CURRENT_REPEAT_PENALTY = 0.03
 # The X-12 wording is not reliably recognised by a generic
 # text-based classifier. This override is for this development
 # benchmark only.
-FORCE_MULTI_DOCUMENT_IDS = {"X-07", "X-12"}
+FORCE_MULTI_DOCUMENT_IDS = {"X-12"}
 
 # Existing manual decompositions. The original question is
 # always searched as well.
@@ -905,6 +911,13 @@ def main():
 
     summary_df = pd.DataFrame(all_summaries)
 
+    # Select only actual diversity-enabled configurations.
+    eligible = summary_df[
+        summary_df["diversity_enabled"].fillna(True)
+        if "diversity_enabled" in summary_df.columns
+        else summary_df["stage"] != "no_diversity_control"
+    ].copy()
+
     # All sweep rows use diversity. The no-diversity control
     # is evaluated separately and cannot become the final config.
     eligible = summary_df[
@@ -1014,7 +1027,7 @@ def main():
             by=[
                 "full_coverage",
                 "cross_full",
-                "partial_coverage_pct",
+                "partial_coverage",
                 "avg_keyword_coverage_pct"
             ],
             ascending=False
